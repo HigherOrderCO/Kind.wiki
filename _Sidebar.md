@@ -9,3 +9,11 @@
 [2. Numbers and Operators](https://github.com/moonad/formality-core/wiki/Numbers-and-Operators)  
 
 [3. Pairs](https://github.com/moonad/formality-core/wiki/Pairs)  
+
+[4. Lets and Defs](https://github.com/moonad/formality-core/wiki/Lets-and-Defs)
+
+[5. If and Cpy](https://github.com/moonad/formality-core/wiki/If-and-Cpy)
+
+[6. Dups and Boxes](https://github.com/moonad/formality-core/wiki/Dups-and-Boxes)
+
+[7. Lambdas and Affinity](https://github.com/moonad/formality-core/wiki/Lambdas-and-Affinity)
