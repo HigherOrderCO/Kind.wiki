@@ -1,4 +1,4 @@
-## Lets are inefficient
+## Measuring complexity
 
 As mentioned, `let`s and `def`s are very useful for improving your code organization, but they have no computational effect, i.e., they disappear after parsing. This may cause your program to duplicate work. For example:
 
@@ -15,11 +15,7 @@ def main:
   &({{1 + 2} + {3 + 4}}, {{1 + 2} + {3 + 4}})
 ```
 
-And, as such, wastefully evaluates `{{1 + 2} + {3 + 4}}` twice. 
-
-## Measuring complexity
-
-Now a quick detour. One of the nice things about Formality-Core is that it has a very clear cost model, so we can precisely measure this problem. Save the program above and run it with `fmc -ns main`. The `-ns` flags ask `fmc` to run your program with interaction net system (instead of interpreter), and to output the number of "rewrites" needed to fully execute it. Rewrites are lightweight, constant-spacetime operations. In other words, this number is a very good measure of the complexity of the program. A program that takes `400` rewrites is roughly 2x slower than one that takes `200`, and so on. The program above needs `12` rewrites:
+And, as such, wastefully evaluates `{{1 + 2} + {3 + 4}}` twice. One of the nice things about Formality-Core is that it has a very clear cost model, so we can precisely measure this problem. Save the program above and run it with `fmc -ns main`. The `-ns` flags ask `fmc` to run your program with interaction net system (instead of interpreter), and to output the number of "rewrites" needed to fully execute it. Rewrites are lightweight, constant-spacetime operations. In other words, this number is a very good measure of the complexity of the program. A program that takes `400` rewrites is roughly 2x slower than one that takes `200`, and so on. The program above needs `12` rewrites:
 
 ```bash
 $ fmc -ns main
@@ -30,11 +26,11 @@ $ fmc -ns main
 }
 ```
 
-In order to avoid this waste and copy/clone values efficiently, Formality-Core includes a boxed duplication system, which we'll explain now.
+In order to avoid this waste and copy/clone values efficiently, Formality-Core includes a boxed duplication system, which we'll explain now. The first thing to learn about is boxes. 
 
-### Boxes
+## Boxes
 
-The first thing to learn about is boxes. Boxes are like containers with only one element. You can put any term inside a box using the `#` syntax. For example:
+Boxes are like containers with only one element. You can put any term inside a box using the `#` syntax. For example:
 
 ```python
 def main:
