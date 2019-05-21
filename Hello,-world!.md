@@ -5,4 +5,4 @@ def main:
   "Hello, world!"
 ```
 
-Save this as `main.fmc` and run it with `fmc main`. If you see `"Hello, world!"` in your terminal, then it worked. Noticie this program includes a string literal. We will use those through the next sections of the tutorial, but only elaborate on them later on.
+Save this as `main.fmc` and run it with `fmc main`. If you see `"Hello, world!"` in your terminal, then it worked. Noticie this program includes a string literal. We will use those through the next sections of the tutorial, but only elaborate on them later on. For now, just assume they exist.
