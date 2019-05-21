@@ -48,7 +48,7 @@ def main:
   (square 3)
 ```
 
-After all, if this was allowed, the boxed duplication system would be redundant, as you could copy values with functions. This is a very important restriction, and perhaps the most important skill when writing Formality code is to figure out clever ways to circumvent this issue. Here are 3 different ways to implement the program above:
+After all, if this was allowed, the boxed duplication system would be redundant, as you could copy values with functions. This is a very important restriction, and perhaps the most important skill when writing Formality code is to figure out clever ways to circumvent this limitation. Here are 3 different ways to implement the program above:
 
 ```javascript
 def square: [x]
