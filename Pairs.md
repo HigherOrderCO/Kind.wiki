@@ -38,7 +38,7 @@ Evaluates to `3`. Since Formality programs are just expressions (terms), you can
 
 ```python
 def main:
-  &({fst &(3, 4} + 10}, 14)
+  &({fst &(3, 4) + 10}, 14)
 ```
 
 The term above evaluates to `&(13, 14)`. You can also extract both elements of a pair simultaneously with a projection, using the `get` syntax:
