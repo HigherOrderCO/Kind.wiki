@@ -2,8 +2,14 @@
 
 Formality-Core comes with native pairs. 
 
-### Creating a pair
+syntax | effect
+--- | ---
+`&(a,b)` | Creates a pair with elements `a` and `b`
+`fst p` | Extracts the first element of a pair
+`snd p` | Extracts the second element of a pair
+`get &(a,b) = p ...` | Extracts both elements of a pair as `a` and `b` in `...`
 
+### Creating a pair
 
 They can be created with the `&(a, b)` syntax. For example, to create a pair with the numbers `3` and `4`, this is what you write:
 
@@ -66,12 +72,3 @@ def main:
 ```
 
 The program above outputs `1`.
-
-## Summary
-
-syntax | effect
---- | ---
-`&(a,b)` | Creates a pair with elements `a` and `b`
-`fst p` | Extracts the first element of a pair
-`snd p` | Extracts the second element of a pair
-`get &(a,b) = p ...` | Extracts both elements of a pair as `a` and `b` in `...`
