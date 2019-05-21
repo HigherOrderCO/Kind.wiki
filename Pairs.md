@@ -1,11 +1,17 @@
 ## Pairs
 
-Formality-Core comes with native pairs. They can be created with the `&(a, b)` syntax. For example, to create a pair with the numbers `3` and `4`, this is what you write:
+Formality-Core comes with native pairs. 
+
+### Creating a pair
+
+
+They can be created with the `&(a, b)` syntax. For example, to create a pair with the numbers `3` and `4`, this is what you write:
 
 ```python
 def main:
   &(3, 4)
 ```
+### Getting its elements
 
 You can get the first element of a pair with `fst`, and the second one with `snd`. For example, the program below:
 
@@ -29,7 +35,11 @@ def main:
   {a + b}
 ```
 
-The program above extracts the elements of `&(a,b)`, defining the variables `a = 3`, `b = 4`, and then adds them, resulting in `7`. You can also have infinitely nested pairs. For example:
+The program above extracts the elements of `&(a,b)`, defining the variables `a = 3`, `b = 4`, and then adds them, resulting in `7`. 
+
+### Nesting
+
+You can also have infinitely nested pairs. For example:
 
 ```python
 def main:
