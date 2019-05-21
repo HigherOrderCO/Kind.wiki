@@ -6,7 +6,12 @@ syntax | effect
 --- | ---
 `if n p` | If `n == 0`, evaluates to `fst p`, else, evaluates to `snd p`
 `cpy n` | Given a number `n`, returns `&(n, n)`
-`then: a else: b` | Syntax sugar for `&(a, b)`
+
+It also has an alternative syntax for the creation of pairs:
+
+syntax | effect
+--- | ---
+`then: a else: b` | Equivalent to `&(a, b)`
 
 ## If
 
