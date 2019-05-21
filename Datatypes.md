@@ -74,9 +74,9 @@ Thanks to the Scott-Encoding, any Haskell or Agda program that doesn't involve d
 The Church-Encoding is like a materialization of a Haskell fold. It involves boxes, and is used for bounded iteration and recursion. Without Church-Encodings, Formality-Core would be a boring language where all its programs could do is move/permutate stuff around and stop in linear time. They're only required for variable-size (i.e., recursive) datatypes, since, on the fixed-size case, Church and Scott are identical. Once again, they're better explained through examples:
 
 ```javascript
-// :::::::::
+// ::::::::::
 // :: List ::
-// :::::::::
+// ::::::::::
 
 // data List a = Cons a (List a) | Nil
 // list_fold x cons nil = case x of { Cons x xs => cons x (list_fold xs succ zero); Nil => nil }
