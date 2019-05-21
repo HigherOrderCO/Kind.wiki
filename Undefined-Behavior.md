@@ -16,7 +16,7 @@ def main:
   cpy [x] cpy x
 ```
 
-If you try to evaluate it with interaction nets, it will result cause a stack overflow on the runtime. The technical reason is that this program has two duplication nodes of identical labels pointing to themselves. They interfere destructively, getting the interaction net system into a corrupt state which doesn't correspond to a Formality-Core term, which crashes the read-back procedure. 
+If you try to evaluate it with interaction nets, it will cause a stack overflow and crash! The technical reason is that this program has two duplication nodes of identical labels pointing to themselves. They interfere destructively, getting the interaction net system into a corrupt state which doesn't correspond to a Formality-Core term, which crashes the read-back procedure. 
 
 Similar situations can happen when trying to duplicate a term that isn't inside a box. Boxes are fully erased after compilation, so, interaction nets won't display a nice error message in those cases. Instead, they will go ahead copying the unboxed lambda, and anything can happen afterwards. Be very cautious with copies and always use the interpreter to make sure you're not trying to copy an unboxed value!
 
