@@ -4,7 +4,7 @@ Formality-Core has 2 extra primitives to deal with numbers:
 
 syntax | effect
 --- | ---
-`if n p` | If `n == 0`, evaluates to `fst p`, else, evaluates to `snd p`
+`if n p` | If `n == 1`, evaluates to `fst p`, else, evaluates to `snd p`
 `cpy n` | Given a number `n`, returns `&(n, n)`
 
 It also has an alternative syntax for the creation of pairs:
@@ -15,7 +15,7 @@ syntax | effect
 
 ## If
 
-The reason for `if` is to allow you to branch based on the value of a number, otherwise, that wouldn't be possible. Note that `if` is a binary operation that receives a number `n`, a pair `p`, and returns either `fst p` or `snd p`.  which allows you to branch based on the value a number. Together with the `then: a else: b` syntax, it allows one to write `if-then-else` statement similar to traditional languages:
+The reason for `if` is to allow you to branch based on the value of a number, otherwise, that wouldn't be possible. Note that `if` is a binary operation that receives a number `n`, a pair `p`, and returns either `fst p` or `snd p`.  This allows you to branch based on the value of a number. Together with the `then: a else: b` syntax, it allows one to write `if-then-else` statement similar to traditional languages:
 
 ```javascript
 def main:
