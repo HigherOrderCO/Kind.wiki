@@ -17,7 +17,7 @@ def main:
 
 And, as such, wastefully evaluates `{{1 + 2} + {3 + 4}}` twice. 
 
-### Measuring complexity
+## Measuring complexity
 
 Now a quick detour. One of the nice things about Formality-Core is that it has a very clear cost model, so we can precisely measure this problem. Save the program above and run it with `fmc -ns main`. The `-ns` flags ask `fmc` to run your program with interaction net system (instead of interpreter), and to output the number of "rewrites" needed to fully execute it. Rewrites are lightweight, constant-spacetime operations. In other words, this number is a very good measure of the complexity of the program. A program that takes `400` rewrites is roughly 2x slower than one that takes `200`, and so on. The program above needs `12` rewrites:
 
