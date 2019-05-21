@@ -2,12 +2,21 @@
 
 Formality-Core allows you to create top-level definitions with `def`, and local definitions with `let`.
 
-```
+```python
 def year:
   2019
 
 def main:
-  let age = 30
+  let age = 20
   let born = {year - age}
   &("I was born at:", born)
 ```
+
+Those are very useful to organize code, but have no effect on the resulting compiled nets. For example, the program above is identical to:
+
+```
+def main:
+  &("I was born at:", {2019 - 20})
+```
+
+The main difference between `let` and `def` is that `def`s generate global references that can be used before their declarations, i.e., you could write `main` before `year` on the program above and it would still work. Also, since Formality-Core aims to be used as a library inside other languages (like JSON), `def` is used to generate a list of "exports" for those languages when they parse a Formality-Core program.
