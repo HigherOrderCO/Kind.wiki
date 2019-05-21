@@ -35,7 +35,7 @@ dup succ = succ
 
 This is more flexible for non-important reasons (it allows `fold n succ` to return a `!(Nat -> Nat)` function instead of a `!Nat -> !Nat` function, with `!` being the type of a box). In any case, this encoding essentially allows us to repeatedly apply a function `n` times to a value. As such, by setting an "initial state" (`init`), a "step procedure" (`loop`) and something to do once the loop is done (`stop`), we're able to emulate bounded for-loops. The `for` function merely organizes those functions more aesthetically. 
 
-## Bounded recursion
+## Bounded Recursion
 
 The same idea above can be used to implement bounded recursion. This program, for example, converts a Scott-Encoded Tree to a Church-Encoded Tree:
 
