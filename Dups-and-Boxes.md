@@ -132,5 +132,4 @@ def main:
   &(#num, #num)
 ```
 
-Because, once again, each occurrence of `num` is on `layer 1`. This means you're able to place boxes as you wish, as long as it doesn't break the stratification condition.
-
+Because, once again, each occurrence of `num` is on `layer 1`. This means you're able to place boxes as you wish, as long as it doesn't break the stratification condition. The stratification condition is what allows Formality-Core to be evaluated by the fastest interaction-net reduction algorithm known, dispensing the so-called, and considerably expensive, "bookkeeping mechanism" used by other optimal evaluators.
