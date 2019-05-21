@@ -13,9 +13,9 @@ Lambdas are powerful because they allow us to create modular, reusable blocks of
 
 ```javascript
 def sqr_dist: [a] [b]
-  get &(a.x, a.y) = a
-  get &(b.x, b.y) = b
-  {{{b.x - a.x} ** 2} + {{b.y - a.y} ** 2}}
+  get &(ax, ay) = a
+  get &(bx, by) = b
+  {{{bx - ax} ** 2} + {{by - ay} ** 2}}
 
 def main:
   let a = &(2,2)
@@ -23,7 +23,7 @@ def main:
   &("Squared dist is: ", (sqr_dist a b))
 ```
 
-Here, a function of two arguments, `sqr_dist`, was emulated by using two lambdas of one argument, `[x]` and `[y]`. This means you can create partially applied functions, like in languages like Haskell. Unlike those, though, you can **not** dispense the parenthesis. For example, this is not correct:
+Here, a function of two arguments, `sqr_dist`, was emulated by using two lambdas of one argument, `[a]` and `[b]`. This means you can create partially applied functions, like in languages like Haskell. Unlike those, though, you can **not** dispense the parenthesis. For example, this is not correct:
 
 ```javascript
 def func: [x] [y]
