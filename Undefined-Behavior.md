@@ -1,0 +1,18 @@
+In languages like C, indexing an array outside of its bounds is [undefined behavior](https://en.wikipedia.org/wiki/Undefined_behavior), i.e., once you do it, you can't assume anything about the behavior or output of your program. Since Formality-Core doesn't have a type system, it has a set of situations for which the behavior is undefined. In some cases, your program may output a correct result even after encountering an undefined behavior, but that can't be relied on. It is the programmer's responsibility to make sure that no undefined behavior happens. Anything interaction between primitives that was not defined previously should be considered undefined behavior.
+
+As an example, `{"foo" + 3}`, i.e., attempting to add a string and a number, is undefined behavior. If you run it with the interpreter, it will warn you with a message error; for this reason, it's always good to develop and debug with the interpreter. If you run it with interaction nets, anything can happen. The `cpy` primitive, in particular, is worth noting. If you try to copy a lambda with `cpy`, the interpreter will just get stuck, but, if you try to evaluate it interaction nets, it will actually output the correct result in some cases. For example:
+
+```javascript
+def main:
+  cpy [x]x
+```
+
+Will output `&([x]x, [x]x)` if evaluated with interaction nets. This doesn't mean you can use `cpy` to copy anything other than native numbers. Here, for example, is a very problematic term:
+
+```javascript
+def main:
+  cpy [x] cpy x
+```
+
+If you try to evaluate it with interaction nets, it will result in a runtime error. The technical reason is that this program has two duplication nodes of identical labels pointing to themselves. They interfere destructively, getting the interaction net system into a corrupt state which doesn't correspond to a Formality-Core term. Similar situations can happen when trying to duplicate a lambda that isn't inside a box. Boxes are fully erased after compilation, so, interaction nets won't display a nice error message in those cases. Instead, they will go ahead copying the unboxed lambda, and anything can happen afterwards.  
+
