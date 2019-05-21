@@ -3,8 +3,7 @@
 Formality-Core (FMC) is a minimal, efficient functional programming language designed to be a "low-level" compile-target for more feature-rich functional languages. Differently from most functional languages, FMC has amazing computational characteristics such as not requiring a garbage-collector, beta-reduction being a constant-time operation, being able to perform dynamic fusion, being strongly normalizing and massively parallelizable. In other words, FMC is really, really fast, and aims to be the ultimate assembly of resource-aware functional languages.
 
 ```javascript
-// Sums all numbers from 0 to 2^8 in parallel
-// Using `map_reduce` from http://tiny.cc/fmc_map_reduce
+// Sums 0 to 2^8 in parallel (`map_reduce` from http://tiny.cc/fmc_map_reduce)
 def main:
   let lim = ~8
   let map = [x] {x * 2}
