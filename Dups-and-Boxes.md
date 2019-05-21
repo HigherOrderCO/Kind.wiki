@@ -45,22 +45,22 @@ Boxes are like containers with only one element. You can put any term inside a b
 
 ```javascript
 def main:
-  # "I'm inside a box"
+  # "I'm the man in the box"
 ```
 
-In the program above, the string literal is inside a box. You can put boxes anywhere you want to. For example:
+In the program above, the string literal is inside of a box. You can put boxes anywhere you want to. For example:
 
 ```javascript
 def main:
-  # &(##1, &(2, #"deep"))
+  # &(##1, &(2, #"a cat"))
 ```
 
-The program above puts 4 boxes in different places. If we use the *"a box is like an array with one element"* analogy, the it could be written in Python as:
+The program above puts 4 boxes in different places. If we use the analogy that *"a box is like an array with one element"*, then it could be written in Python as:
 
 ```python
 # Python "equivalent"
 def main():
-  print [([[1]], (2, ["deep"]))]
+  print [([[1]], (2, ["a cat"]))]
 ```
 
 ## Duplications
@@ -73,7 +73,7 @@ def main:
   # &(num, num)
 ```
 
-As you can see, this is very similar to the first program presented, with two differences: the `dup` keyword is used instead of `let`, and there are is a box (`#`) wrapping the duplicated value and the result. The effect of `dup` is that it takes a boxed value (in this case, `#{{1 + 2} + {3 + 4}}`), unboxes it (obtaining `{{1 + 2} + {3 + 4}}`) and replaces every occurrence of `num` by a copy. The result of this program is, ignoring the box, the same:
+As you can see, this is very similar to the first program presented, with two differences: the `dup` keyword is used instead of `let`, and there is a box (`#`) wrapping the duplicated value and the result. The effect of `dup` is that it takes a boxed value (in this case, `#{{1 + 2} + {3 + 4}}`), unboxes it (obtaining `{{1 + 2} + {3 + 4}}`) and replaces every occurrence of `num` by a copy. The result of this program is, ignoring the box, the same as:
 
 ```javascript
 # &(10,10)
@@ -83,7 +83,7 @@ As you can see, this is very similar to the first program presented, with two di
 }
 ```
 
-Except that now it needed roughly half of the rewrites and, thus, is twice as fast. This is because duplications are done optimally, so, in this case, the additions were performed before duplicating. This is, of course, a simple example, but in more complex, highly functional programs, clever usage of `dup` can amount to huge, asymptotical speedups. 
+Except that now it needed roughly half of the rewrites and, thus, it is twice as fast. This is because duplications are done optimally, so, in this case, the additions were performed before duplicating. This is, of course, a simple example, but in more complex, highly functional programs, clever usage of `dup` can amount to huge, asymptotical speedups. 
 
 ## The stratification condition
 
@@ -95,10 +95,10 @@ This is the stratification condition and it essentially causes Formality-Core pr
 
 ```javascript
 def main:
-  &(1, &(#2, #&(##3, 4)))
+  &(0, &(#1, #&(##2, 3)))
 ```
 
-Here, the number `1` isn't wrapped by any box. As such, it is on `layer 0`. The number `2` is wrapped by one box, so it is on `layer 1`. The entire `&(#3, 4)` pair is wrapped by one box, so, `4` is indirectly wrapped by it and, thus, is on `layer 1` too, while `3` is wrapped by 3 boxes in total and, thus, is on `layer 3`. 
+Here, the number `0` isn't wrapped by any box. As such, it is on `layer 0`. The number `1` is wrapped by one box, so it is on `layer 1`. The entire `&(##2, 3)` pair is wrapped by one box, so, `3` is indirectly wrapped by it and, thus, is on `layer 1` too, while `2` is wrapped by 3 boxes in total and, thus, is on `layer 3`. 
 
 What the stratification condition says is that a term can never migrate from a layer to another. This means that the program below is not legal:
 
@@ -124,7 +124,7 @@ def main:
   # &(num, num)
 ```
 
-Because each occurrence of `num` is on `layer 1`, which is the same layer where `42` is from. This program is correct too:
+Because each occurrence of `num` is on `layer 1`, which is the same layer where `42` is from. This program is also correct:
 
 ```javascript
 def main:
@@ -133,6 +133,4 @@ def main:
 ```
 
 Because, once again, each occurrence of `num` is on `layer 1`. This means you're able to place boxes as you wish, as long as it doesn't break the stratification condition.
-
-
 
