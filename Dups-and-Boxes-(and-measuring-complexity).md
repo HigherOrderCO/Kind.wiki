@@ -13,7 +13,7 @@ In order to explain how those work, let's make a quick detour and explain about 
 
 As mentioned, `let`s and `def`s are very useful for improving your code organization, but they have no computational effect, i.e., they disappear after parsing. This may cause your program to duplicate work. For example:
 
-```python
+```javascript
 def main:
   let num = {{1 + 2} + {3 + 4}}
   &(num, num)
@@ -21,7 +21,7 @@ def main:
 
 The program above is equivalent to:
 
-```python
+```javascript
 def main:
   &({{1 + 2} + {3 + 4}}, {{1 + 2} + {3 + 4}})
 ```
@@ -43,14 +43,14 @@ In order to avoid this waste and copy/clone values efficiently, Formality-Core i
 
 Boxes are like containers with only one element. You can put any term inside a box using the `#` syntax. For example:
 
-```python
+```javascript
 def main:
   # "I'm inside a box"
 ```
 
 In the program above, the string literal is inside a box. You can put boxes anywhere you want to. For example:
 
-```python
+```javascript
 def main:
   # &(##1, &(2, #"deep"))
 ```
@@ -67,7 +67,7 @@ def main():
 
 The reason boxes exist is to enable Formality-Core's explicit duplications, which are essentially deep copies of arbitrary values. To perform those, you must use the `dup` syntax:
 
-```python
+```javascript
 def main:
   dup num = #{{1 + 2} + {3 + 4}}
   # &(num, num)
@@ -75,7 +75,7 @@ def main:
 
 As you can see, this is very similar to the first program presented, with two differences: the `dup` keyword is used instead of `let`, and there are is a box (`#`) wrapping the duplicated value and the result. The effect of `dup` is that it takes a boxed value (in this case, `#{{1 + 2} + {3 + 4}}`), unboxes it (obtaining `{{1 + 2} + {3 + 4}}`) and replaces every occurrence of `num` by a copy. The result of this program is, ignoring the box, the same:
 
-```python
+```javascript
 # &(10,10)
 {
   "rewrites": 7,
@@ -93,7 +93,7 @@ Sadly, in order to use `dup`, there is an important condition that must be met:
 
 This is the stratification condition and it essentially causes Formality-Core programs to be split into "layers", based on how boxes are placed. To explain it, let's present an example. Mind the code below:
 
-```python
+```javascript
 def main:
   &(1, &(#2, #&(##3, 4)))
 ```
@@ -102,7 +102,7 @@ Here, the number `1` isn't wrapped by any box. As such, it is on `layer 0`. The 
 
 What the stratification condition says is that a term can never migrate from a layer to another. This means that the program below is not legal:
 
-```python
+```javascript
 def main:
   dup num = # 42
   &(num, num)
@@ -110,7 +110,7 @@ def main:
 
 Because, before reduction, `42` is on `layer 1`, but, after reduction, it would be on `layer 0`. This can't happen. If you try to run the program above, it will present a compile-time error. Similarly, the program below is illegal too:
 
-```python
+```javascript
 def main:
   dup num = # 42
   ## &(num, num)
@@ -118,7 +118,7 @@ def main:
 
 Because, if we evaluated it, `42` would migrate from `layer 1` to `layer 2`, which can't happen. Trying to run it would result in a compile-time error too. This program is correct:
 
-```python
+```javascript
 def main:
   dup num = # 42
   # &(num, num)
@@ -126,7 +126,7 @@ def main:
 
 Because each occurrence of `num` is on `layer 1`, which is the same layer where `42` is from. This program is correct too:
 
-```python
+```javascript
 def main:
   dup num = # 42
   &(#num, #num)
