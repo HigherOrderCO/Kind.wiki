@@ -4,7 +4,7 @@ Formality-Core (FMC) is a minimal, efficient functional programming language des
 
 ```javascript
 // Sums all numbers from 0 to 2^8 in parallel
-// Using `map_reduce` from https://gist.github.com/MaiaVictor/30a57b32c5eb9b4d11732adb84ff9baa
+// Using `map_reduce` from http://tiny.cc/fmc_map_reduce
 def main:
   let lim = ~8
   let map = [x] {x * 2}
