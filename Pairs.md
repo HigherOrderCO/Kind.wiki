@@ -1,6 +1,6 @@
 ## Pairs
 
-Formality-Core comes with native pairs. 
+Formality-Core comes with native pairs. It includes 4 primitives:
 
 syntax | effect
 --- | ---
