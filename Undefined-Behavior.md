@@ -2,7 +2,7 @@ In languages like C, indexing an array outside of its bounds is [undefined behav
 
 Any interaction between primitives that was not explicitly defined should be considered undefined behavior. For example, `{"foo" + 3}`, i.e., attempting to add a string and a number, is undefined behavior, because there is no reduction rule covering that case. If you run it with the interpreter, it will warn you with a message error. If you run it with interaction nets, anything can happen. For this reason, it's always good to develop and debug with the interpreter. 
 
-The `cpy` primitive, in particular, is worth noting. If you try to copy a lambda with `cpy`, the interpreter will warn you with a runtime error message, but, if you try to evaluate it interaction nets, it will actually output the correct result in many cases. For example:
+The `cpy` primitive, in particular, is worth noting. If you try to copy a lambda with `cpy`, the interpreter will warn you with a runtime error message, but, if you try to evaluate it with interaction nets, it will actually output the correct result in many cases. For example:
 
 ```javascript
 def main:
