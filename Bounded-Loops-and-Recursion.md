@@ -40,22 +40,6 @@ This is more flexible for non-important reasons (it allows `fold n succ` to retu
 The same idea above can be used to implement bounded recursion. This program, for example, converts a Scott-Encoded Tree to a Church-Encoded Tree:
 
 ```javascript
-def Node : [a] [b] [node] [leaf] (node a b)
-def Leaf : [val] [node] [leaf] (leaf val)
-
-def FNode: [a] [b] [node] [leaf]
-  dup node = node
-  dup leaf = leaf
-  dup a    = (a #node #leaf)
-  dup b    = (b #node #leaf)
-  # (node a b)
-
-def FLeaf: [val] [node] [leaf]
-  dup node = node
-  dup leaf = leaf
-  dup val  = val
-  # (leaf val)
-
 def tree_fold: [size]
   let func = [go] [tree]
     let case_node = [a] [b] [go]
@@ -75,4 +59,4 @@ def main:
   # (fold tree)
 ```
 
-Notice how `tree_fold` needed to know the size of the input tree (`7`). This is because the Church-Encoded Nat `7` is used to unroll `func` up to a depth of `7`, essentially emulating a recursive function with a bounded number of iterations. With this technique, arbitrary recursive functions can be defined, as long as you put a "gas limit" on how much work they can perform.
+Here, `Node` and `Leaf` are Scott-Encoded constructors, and `FNode` and `FLeaf` are Church-Encoded constructors, as defined on the last section. Notice how `tree_fold` needed to know the size of the input tree (`7`). This is because the Church-Encoded Nat `7` is used to unroll `func` up to a depth of `7`, essentially emulating a recursive function with a bounded number of iterations. With this technique, arbitrary recursive functions can be defined, as long as you put a "gas limit" on how much work they can perform.
