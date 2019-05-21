@@ -98,7 +98,7 @@ def main:
   &(0, &(#1, #&(##3, #2)))
 ```
 
-Here, the number `0` isn't wrapped by any box. As such, it is on `layer 0`. The number `1` is wrapped by one box, so it is on `layer 1`. The entire `&(##3, #2)` pair is wrapped by one box, so, `2` is indirectly wrapped by it and by another box, and, thus, is on `layer 2`, while `3` is wrapped by `3` boxes in total and, thus, is on `layer 3`. 
+Here, the number `0` isn't wrapped by any box. As such, it is on `layer 0`. The number `1` is wrapped by one box, so it is on `layer 1`. The entire `&(##3, #2)` pair is wrapped by one box, so, `2` is wrapped by `2` boxes in total and, thus, is on `layer 2`, while `3` is wrapped by `3` boxes in total and, thus, is on `layer 3`. 
 
 What the stratification condition says is that a term can never migrate from a layer to another. This means that the program below is not legal:
 
