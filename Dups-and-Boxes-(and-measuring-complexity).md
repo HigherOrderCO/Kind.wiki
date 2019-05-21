@@ -1,3 +1,13 @@
+## Dups and Boxes
+
+Formality-Core includes primitives for explicit, boxed duplication of terms:
+
+syntax | effect
+`# a` | Puts `a` inside a box
+`dup x = #a ...` | Unwraps `a` from a box, makes `n` copies of it as `x`
+
+In order to explain how those work, let's make a quick detour and explain about complexity.
+
 ## Measuring complexity
 
 As mentioned, `let`s and `def`s are very useful for improving your code organization, but they have no computational effect, i.e., they disappear after parsing. This may cause your program to duplicate work. For example:
