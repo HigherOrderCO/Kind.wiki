@@ -23,6 +23,8 @@
 
 [9. Bounded Loops and Recursion](https://github.com/moonad/formality-core/wiki/Bounded-Loops-and-Recursion)
 
+[10. Undefined Behavior](https://github.com/moonad/formality-core/wiki/Undefined-Behavior)
+
 #### Runtime
 
 [1. Formality Interaction Net](https://github.com/moonad/formality-core/wiki/Formality-Interaction-Net-System-(FINS)) 
