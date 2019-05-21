@@ -1,6 +1,6 @@
 ## Dups and Boxes
 
-Formality-Core includes primitives for explicit, boxed duplication of terms:
+Formality-Core includes 2 primitives for explicit, boxed deep copies of terms:
 
 syntax | effect
 --- | ---
