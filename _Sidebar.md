@@ -3,7 +3,8 @@
 
 [Installation](https://github.com/moonad/formality-core/wiki/Installation)
 
-#### Examples 
+#### Guide
+ 
 [1. Hello, World!](https://github.com/moonad/formality-core/wiki/Hello,-world!) 
 
 [2. Numbers and Operators](https://github.com/moonad/formality-core/wiki/Numbers-and-Operators)  
@@ -17,3 +18,8 @@
 [6. Dups and Boxes](https://github.com/moonad/formality-core/wiki/Dups-and-Boxes)
 
 [7. Lambdas and Affinity](https://github.com/moonad/formality-core/wiki/Lambdas-and-Affinity)
+
+[8. Datatypes](https://github.com/moonad/formality-core/wiki/Datatypes)
+
+[9. Bounded Loops and Recursion](https://github.com/moonad/formality-core/wiki/Bounded-Loops-and-Recursion)
+
