@@ -60,10 +60,10 @@ def square: [x]
 
 def square: [x]
   dup n = x
-  # {x * x}
+  # {n * n}
 ```
 
-The first two are preferable, because they avoid using boxes. A general rule is: if you know statically the size of the input and the output of your function, you can implement it without boxes. In the cases this is not possible such as when you deal with variable length structures (such as lists), boxed duplication is there to save the day. 
+The first two are preferable because they avoid using boxes. A general rule is: *if you know statically the size of the input and the output of your function, you can implement it without boxes*. In the cases this is not possible such as when you deal with variable length structures (such as lists), boxed duplication is there to save the day. 
 
 Despite affine lambdas being somewhat hard to work with, they're part of the reason Formality has so great computational characteristics. Moreover, they're not as restrictive as they seem. In fact, almost any non-terminating program that you'd use in practice can be written in Formality-Core with clever use of boxes (technically, any one that terminates in `2^(2^(2^...n))` steps, where `n` is the program size and the number of `2`s is equal to its depth).
 
