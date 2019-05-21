@@ -32,7 +32,7 @@ division | `{x / y}` | `(x / y) >>> 0`
 modulus | `{x % y}` | `(x % y) >>> 0`
 exponentiation | `{x ** y}` | `(x ** y) >>> 0`
 bitwise-and | `{x & y}` | `x & y`
-bitwise-or | `{x | y}` | `x | y`
+bitwise-or | `{x \| y}` | `x \| y`
 bitwise-xor | `{x ^ y}` | `x ^ y`
 bitwise-not | `{x ~ y}` | `~y`
 bitwise-right-shift | `{x >> y}` | `x >>> y`
