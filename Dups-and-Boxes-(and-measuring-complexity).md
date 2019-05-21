@@ -3,6 +3,7 @@
 Formality-Core includes primitives for explicit, boxed duplication of terms:
 
 syntax | effect
+--- | ---
 `# a` | Puts `a` inside a box
 `dup x = #a ...` | Unwraps `a` from a box, makes `n` copies of it as `x`
 
