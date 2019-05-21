@@ -35,7 +35,7 @@ bitwise-and | `{x & y}` | `x & y`
 bitwise-or | `{x \| y}` | `x \| y`
 bitwise-xor | `{x ^ y}` | `x ^ y`
 bitwise-not | `{x ~ y}` | `~y`
-bitwise-right-shift | `{x >> y}` | `x >> y`
+bitwise-right-shift | `{x >> y}` | `x >>> y`
 bitwise-left-shift | `{x << y}` | `x << y`
 greater-than | `{x > y}` | `x > y ? 1 : 0`
 less-than | `{x < y}` | `x < y ? 1 : 0`
