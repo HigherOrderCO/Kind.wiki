@@ -14,7 +14,7 @@ def main:
 
 Those are very useful to organize code, but have no effect on the resulting compiled nets. For example, the program above is identical to:
 
-```
+```python
 def main:
   &("I was born at:", {2019 - 20})
 ```
