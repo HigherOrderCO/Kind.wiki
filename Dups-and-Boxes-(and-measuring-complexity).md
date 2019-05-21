@@ -1,4 +1,4 @@
-### Lets are inefficient
+## Lets are inefficient
 
 As mentioned, `let`s and `def`s are very useful for improving your code organization, but they have no computational effect, i.e., they disappear after parsing. This may cause your program to duplicate work. For example:
 
@@ -56,7 +56,7 @@ def main():
   print [([[1]], (2, ["deep"]))]
 ```
 
-### Duplications
+## Duplications
 
 The reason boxes exist is to enable Formality-Core's explicit duplications, which are essentially deep copies of arbitrary values. To perform those, you must use the `dup` syntax:
 
