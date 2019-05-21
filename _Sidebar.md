@@ -1,9 +1,10 @@
-#### Getting started    
-[Why Formality-Core?](https://github.com/moonad/formality-core/wiki/Why-Formality-Core%3F)
+#### Introduction   
 
-[Installation](https://github.com/moonad/formality-core/wiki/Installation)
+[Why Formality-Core?](https://github.com/moonad/formality-core/wiki)
 
 #### Language
+
+[0. Installation](https://github.com/moonad/formality-core/wiki/Installation)
  
 [1. Hello, World!](https://github.com/moonad/formality-core/wiki/Hello,-world!) 
 
