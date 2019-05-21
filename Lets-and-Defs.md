@@ -12,7 +12,7 @@ def main:
   &("I was born at:", born)
 ```
 
-Those are very useful to organize code, but have no effect on the resulting compiled nets. For example, the program above is identical to:
+Those are very useful to organize code, but have no effect on the resulting compiled nets. For example, after compilation, the program above is identical to:
 
 ```python
 def main:
