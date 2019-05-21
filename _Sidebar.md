@@ -25,5 +25,5 @@
 
 #### Runtime
 
-[1. Formality Interaction Net System](https://github.com/moonad/formality-core/wiki/Formality-Interaction-Net-System-(FINS)) 
+[1. Formality Interaction Net](https://github.com/moonad/formality-core/wiki/Formality-Interaction-Net-System-(FINS)) 
 
