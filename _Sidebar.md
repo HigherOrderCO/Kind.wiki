@@ -3,7 +3,7 @@
 
 [Installation](https://github.com/moonad/formality-core/wiki/Installation)
 
-#### Guide
+#### Language
  
 [1. Hello, World!](https://github.com/moonad/formality-core/wiki/Hello,-world!) 
 
@@ -22,4 +22,8 @@
 [8. Datatypes](https://github.com/moonad/formality-core/wiki/Datatypes)
 
 [9. Bounded Loops and Recursion](https://github.com/moonad/formality-core/wiki/Bounded-Loops-and-Recursion)
+
+#### Runtime
+
+[1. Formality Interaction Net System](https://github.com/moonad/formality-core/wiki/Formality-Interaction-Net-System-(FINS)) 
 
