@@ -17,9 +17,17 @@ They can be created with the `&(a, b)` syntax. For example, to create a pair wit
 def main:
   &(3, 4)
 ```
+
+Since we don't have `print` yet, pairs can be temporarily used when we want to output multiple results on the console. For example,
+
+```python
+def main:
+  &("Formality-Core was developed in:", 2019)
+```
+
 ### Getting its elements
 
-You can get the first element of a pair with `fst`, and the second one with `snd`. For example, the program below:
+You can access the first element of a pair with `fst`, and the second one with `snd`. For example, the program below:
 
 ```python
 def main:
