@@ -4,7 +4,7 @@ Formality-Core has 2 extra primitives to deal with numbers:
 
 syntax | effect
 --- | ---
-`if n p` | If `n == 1`, evaluates to `fst p`, else, evaluates to `snd p`
+`if n p` | If `n == 0`, evaluates to `snd p`, else, evaluates to `fst p`
 `cpy n` | Given a number `n`, returns `&(n, n)`
 
 It also has an alternative syntax for the creation of pairs:
