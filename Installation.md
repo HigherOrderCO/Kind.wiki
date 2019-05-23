@@ -11,3 +11,7 @@ fmc
 ```
 
 If you see our command-line instructions, Formality-Core has been successfully installed in your system. If you have any problem during this process, please [open an issue](https://github.com/moonad/formality-core/issues).
+
+
+
+[< Installation](https://github.com/moonad/formality-core/wiki/Installation)  |  [Hello World >](https://github.com/moonad/formality-core/wiki/Hello,-world!)
