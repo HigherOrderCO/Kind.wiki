@@ -41,3 +41,4 @@ greater-than | `{x > y}` | `x > y ? 1 : 0`
 less-than | `{x < y}` | `x < y ? 1 : 0`
 equals | `{x == y}` | `x === y ? 1 : 0`
 
+[< Hello World](https://github.com/moonad/formality-core/wiki/Hello,-world!)  |  [Pair >](https://github.com/moonad/formality-core/wiki/Pairs)
