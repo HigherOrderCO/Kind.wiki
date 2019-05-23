@@ -141,3 +141,5 @@ def main:
 ```
 
 Notice how, unlike on the Scott-Encoded versions, here we are able to fold over the structures, summing all their contained values. Moreover, due to the use of boxes, elements contained by a Church-Encoded structure must always be one layer above than them, which, by consequence, means that results of folds are one layer above too.
+
+[< Lambdas and Affinity](https://github.com/moonad/Formality-Core/wiki/Lambdas-and-Affinity) | [Bounded Loops and Recursion >](https://github.com/moonad/formality-core/wiki/Bounded-Loops-and-Recursion)
