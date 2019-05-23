@@ -32,3 +32,4 @@ def main:
     {year - age})
 ``` 
     
+[< Pairs](https://github.com/moonad/Formality-Core/wiki/Pairs)  |  [If and Cpy >](https://github.com/moonad/formality-core/wiki/If-and-Cpy)
