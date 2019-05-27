@@ -5,6 +5,6 @@ def main:
   "Hello, world!"
 ```
 
-Save this as `main.fmc` and using the terminal, go to the directory where you saved the file, then run it with `fmc main`. If you see `"Hello, world!"` in your terminal, then it worked. You can also enter just `fmc` for a list of options, including the option to evaluate using an interpreter or the interaction-net compiler. In later parts of the tutorial, we will explain how Formality-Core can be used to write traditional, imperative and even object-oriented scripts. We will also explain how string literals work, since we've used them here without explanation. For now, just assume those things exist.
+Save this as `main.fmc` and using the terminal, go to the directory where you saved the file, then run it with `fmc main`. If you see `"Hello, world!"` in your terminal, then it worked. You can also enter just `fmc` for a list of options. We support multiple evaluators, including an interpreter, lazy/strict interaction-nets and even native JS closures, all with different characteristics. 
 
 [< Installation](https://github.com/moonad/formality-core/wiki/Installation)  |  [Numbers and Operators >](https://github.com/moonad/formality-core/wiki/Numbers-and-Operators)
