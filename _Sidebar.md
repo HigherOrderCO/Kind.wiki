@@ -28,5 +28,5 @@
 
 #### Runtime
 
-[0. Formality Interaction Net](https://github.com/moonad/formality-core/wiki/Formality-Interaction-Net) 
+[0. Formality Net](https://github.com/moonad/formality-core/wiki/Formality-Net) 
 
