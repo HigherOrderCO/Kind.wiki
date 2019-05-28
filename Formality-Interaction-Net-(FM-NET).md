@@ -1,4 +1,4 @@
-## Formality Interaction Net System
+## Formality Interaction Net
 
 Formality terms are compiled to a memory-efficient interaction net system. Interaction nets are just graphs where nodes have labelled ports, one being the main one, plus a list of "rewrite rules" that are activated whenever two nodes are connected by their main ports. Our system includes 6 types of node:
 
