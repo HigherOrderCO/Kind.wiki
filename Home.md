@@ -18,6 +18,6 @@ Formality-Core is very similar to Rust. The main difference is that Rust mitigat
 
 Here is an brief illustration of the process of compiling a Formality-Core term to our interaction-net runtime, reducing it in parallel, and reading the result:
 
-![FM Interaction Net](https://github.com/moonad/formality-core/raw/master/inet-simulation.gif)
+![FM Interaction Net](https://github.com/moonad/formality-core/raw/master/images/inet-simulation.gif)
 
 [Installation >](https://github.com/moonad/formality-core/wiki/Installation)
