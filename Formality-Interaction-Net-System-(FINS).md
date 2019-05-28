@@ -4,7 +4,7 @@ Formality terms are compiled to a memory-efficient interaction net system. Inter
 
 In our implementation, `CON`, `OP1`, `OP2` and `ITE` require 128 bits, while `NUM` and `ERA` are unboxed, i.e., they're stored inside other nodes and use no extra space. Notice our system doesn't include a costly book-keeping machinery to keep track of Bruijn indices; instead, it can be seen as a practical extension to [symmetric interaction-combinators](https://pdfs.semanticscholar.org/1731/a6e49c6c2afda3e72256ba0afb34957377d3.pdf), in order to add numeric primitives.
 
-<TODO>
+(TODO)
 
 ![a](https://github.com/moonad/Formality-Core/blob/master/images/fm-net-node-types.png)
 
