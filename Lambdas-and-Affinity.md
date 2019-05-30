@@ -4,30 +4,30 @@ Formality includes 2 primitives for creating and applying functions:
 
 syntax | effect
 --- | ---
-[x] body | Creates a lambda that receives an argument `x` and returns `body` 
-(f x y z ...) | Applies the lambda `f` to the arguments `x`, `y`, `z`, ... (curried)
+`{x y z} body` | Creates lambdas that receive the arguments `x y z` and return `body` 
+`(f x y z)` | Applies the lambda `f` to the arguments `x`, `y`, `z` (curried)
 
 ## Currying
 
-Lambdas are powerful because they allow us to create modular, reusable blocks of code. In Formality-Core, functions are called with the `(f x y z)` syntax rather than `f(x,y,z)`. To create them, you use the `[x] body` syntax, which is equivalent to JavaScript's `x => body`, or Python's `lambda x: body`. Formality doesn't have multi-argument lambdas, but you can emulate them with a sequence of lambdas:
+Lambdas are powerful because they allow us to create modular, reusable blocks of code. In Formality-Core, functions are called with the `(f x y z)` syntax rather than `f(x,y,z)`. To create them, you use the `{x y z} body` syntax, which is equivalent to JavaScript's `x => y => z => body`, or Python's `lambda x: lambda y: lambda z: body`. Formality doesn't have multi-argument lambdas, but you can emulate them with a sequence of lambdas:
 
 ```javascript
-def sqr_dist: [a] [b]
-  get &(ax, ay) = a
-  get &(bx, by) = b
-  {{{bx - ax} ** 2} + {{by - ay} ** 2}}
+def sqr_dist: {a b}
+  get [ax, ay] = a
+  get [bx, by] = b
+  |||bx - ax| ** 2| + ||by - ay| ** 2||
 
 def main:
-  let a = &(2,2)
-  let b = &(5,6)
-  &("Squared dist is: ", (sqr_dist a b))
+  let a = [2,2]
+  let b = [5,6]
+  ["Squared dist is: ", (sqr_dist a b)]
 ```
 
-Here, a function of two arguments, `sqr_dist`, was emulated by using two lambdas of one argument, `[a]` and `[b]`. This means you can create partially applied functions, like in languages like Haskell. Unlike those, though, you can **not** dispense the parenthesis. For example, this is not correct:
+Here, a function of two arguments, `sqr_dist`, was emulated by using two lambdas of one argument, `{a}` and `{b}`. This means you can create partially applied functions, like in languages like Haskell. Unlike those, though, you can **not** dispense the parenthesis. For example, this is not correct:
 
 ```javascript
-def func: [x] [y]
-  {x + y}
+def func: {x y}
+  |x + y|
 
 def main:
   let num = func 1 2
@@ -41,8 +41,8 @@ Because you need a parenthesis to call `func` on `1` and `2`, i.e., you must wri
 A more notable difference is the fact that Formality's lambdas are affine, which means variables bound by lambdas can only be used, at most, once. For example, this is illegal:
 
 ```javascript
-def square: [x]
-  {x * x}
+def square: {x}
+  |x * x|
 
 def main:
   (square 3)
@@ -51,16 +51,16 @@ def main:
 After all, if this was allowed, the boxed duplication system would be redundant, as you could copy values with functions. This is a very important restriction, and perhaps the most important skill when writing Formality code is to figure out clever ways to circumvent this limitation. Here are 3 different ways to implement the program above:
 
 ```javascript
-def square: [x]
-  {x ** 2}
+def square: {x}
+  |x ** 2|
 
-def square: [x]
-  get &(x0, x1) = cpy x
-  {x0 * x1}
+def square: {x}
+  get [x0, x1] = cpy x
+  |x0 * x1|
 
-def square: [x]
+def square: {x}
   dup n = x
-  # {n * n}
+  # |n * n|
 ```
 
 The first two are preferable because they avoid using boxes. A general rule is: *if you know statically the size of the input and the output of your function, you can implement it without boxes*. In the cases this is not possible such as when you deal with variable length structures (such as lists), boxed duplication is there to save the day. 

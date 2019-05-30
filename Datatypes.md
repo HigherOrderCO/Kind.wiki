@@ -14,9 +14,9 @@ The Scott-Encoding represents ADTs as a series of lambdas. It doesn't involve bo
 // data Bool = True | False
 // bool_match x true false = case x of { True => true; False => false }
 
-def True       : [true] [false] true
-def False      : [true] [false] false
-def bool_match : [x] [true] [false] (x true false)
+def True       : {true false} true
+def False      : {true false} false
+def bool_match : {x true false} (x true false)
 
 // ::::::::::
 // :: Pair ::
@@ -25,8 +25,8 @@ def bool_match : [x] [true] [false] (x true false)
 // data Pair a b = Pair a b
 // pair_match x pair = case x of { Pair a b => pair a b }
 
-def Pair       : [a] [b] [pair] (pair a b)
-def pair_match : [x] [pair] (x [a] [b] (pair a b))
+def Pair       : {a b pair} (pair a b)
+def pair_match : {x pair} (x {a b} (pair a b))
 
 // ::::::::::
 // :: Tree ::
@@ -35,9 +35,9 @@ def pair_match : [x] [pair] (x [a] [b] (pair a b))
 // data Tree a = Node (Tree a) (Tree a) | Leaf a
 // tree_match x node leaf = case x of { Node a b => node a b; Leaf val => leaf val }
 
-def Node       : [a] [b] [node] [leaf] (node a b)
-def Leaf       : [val] [node] [leaf] (leaf val)
-def tree_match : [x] [node] [leaf] (x [a] [b] (node a b) [val] (leaf val))
+def Node       : {a b node leaf} (node a b)
+def Leaf       : {val node leaf} (leaf val)
+def tree_match : {x node leaf} (x {a b} (node a b) {val} (leaf val))
 
 // ::::::::::::::
 // :: Examples ::
@@ -53,18 +53,18 @@ def main:
 
   let pair_ex =
     let pair      = (Pair 4 5)
-    let pair_case = [a] [b] &("Pair sum is:", {a + b}) 
+    let pair_case = {a b} ["Pair sum is:", |a + b|] 
     (pair_match pair pair_case)
 
   let tree_ex =
     let tree      = (Node (Leaf 42) (Leaf 64))
-    let node_case = [a] [b] "Tree is a Node"
-    let leaf_case = [val] "Tree is a Leaf"
+    let node_case = {a b} "Tree is a Node"
+    let leaf_case = {val} "Tree is a Leaf"
     (tree_match (Node (Leaf 42) (Leaf 64)) node_case leaf_case)
 
-  &(bool_ex,
-  &(pair_ex,
-    tree_ex))
+  [bool_ex,
+  [pair_ex,
+    tree_ex]]
 ```
 
 Thanks to the Scott-Encoding, any Haskell or Agda program that doesn't involve duplications or recursion can be translated directly to Formality-Core without changes. For iteration and recursion, we need the Church-Encoding.
@@ -81,19 +81,19 @@ The Church-Encoding is like a materialization of a Haskell fold. It involves box
 // data List a = Cons a (List a) | Nil
 // list_fold x cons nil = case x of { Cons x xs => cons x (list_fold xs succ zero); Nil => nil }
 
-def Nil: [cons] [nil]
+def Nil: {cons nil}
   dup cons = cons
   dup nil  = nil
   # nil
 
-def Cons: [x] [xs] [cons] [nil]
+def Cons: {x xs cons nil}
   dup cons = cons
   dup nil  = nil
   dup x    = x
   dup xs   = (xs #cons #nil)
   # (cons x xs)
 
-def fold_list: [x] [cons] [nil]
+def fold_list: {x cons nil}
   (x cons nil)
 
 // ::::::::::
@@ -103,20 +103,20 @@ def fold_list: [x] [cons] [nil]
 // data Tree a = Node (Tree a) (Tree a) | Leaf a
 // tree_fold x node leaf = case x of { Node a b => node (tree_fold a node leaf) (tree_fold b node leaf); Leaf val => leaf val }
 
-def Node: [a] [b] [node] [leaf]
+def Node: {a b node leaf}
   dup node = node
   dup leaf = leaf
   dup a    = (a #node #leaf)
   dup b    = (b #node #leaf)
   # (node a b)
 
-def Leaf: [val] [node] [leaf]
+def Leaf: {val node leaf}
   dup node = node
   dup leaf = leaf
   dup val  = val
   # (leaf val)
 
-def fold_tree: [x] [node] [leaf]
+def fold_tree: {x node leaf}
   (x node leaf)
 
 // ::::::::::::::
@@ -127,17 +127,17 @@ def main:
 
   let list_ex =
     let list      = (Cons #1 (Cons #2 (Cons #3 (Cons #4 Nil))))
-    let fold_cons = # [x] [xs] {x + xs}
+    let fold_cons = # {x xs} |x + xs|
     let fold_nil  = # 0
     (fold_list list fold_cons fold_nil)
 
   let tree_ex =
     let tree      = (Node (Node (Leaf #1) (Leaf #2)) (Node (Leaf #3) (Leaf #4)))
-    let fold_node = # [a] [b] {a + b}
-    let fold_leaf = # [val] val
+    let fold_node = # {a b} |a + b|
+    let fold_leaf = # {val} val
     (fold_tree tree fold_node fold_leaf)
 
-  &(list_ex, tree_ex)
+  [list_ex, tree_ex]
 ```
 
 Notice how, unlike on the Scott-Encoded versions, here we are able to fold over the structures, summing all their contained values. Moreover, due to the use of boxes, elements contained by a Church-Encoded structure must always be one layer above than them, which, by consequence, means that results of folds are one layer above too.

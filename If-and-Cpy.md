@@ -5,13 +5,13 @@ Formality-Core has 2 extra primitives to deal with numbers:
 syntax | effect
 --- | ---
 `if n p` | If `n == 0`, evaluates to `snd p`, else, evaluates to `fst p`
-`cpy n` | Given a number `n`, returns `&(n, n)`
+`cpy n` | Given a number `n`, returns `[n, n]`
 
 It also has an alternative syntax for the creation of pairs:
 
 syntax | effect
 --- | ---
-`then: a else: b` | Equivalent to `&(a, b)`
+`then: a else: b` | Equivalent to `[a, b]`
 
 ## If
 
@@ -21,7 +21,7 @@ The reason for `if` is to allow you to branch based on the value of a number, ot
 def main:
   let age = 30
 
-  if {age < 18}
+  if |age < 18|
   then:
     "boring teenager"
   else:
@@ -37,6 +37,6 @@ def main:
   cpy 42
 ```
 
-The program above outputs `&(42, 42)`. This primitive is necessary because, in Formality-Core, any fixed-size data structure can be natively copied without "boxes" (which will be explained next), with the only exception being native numbers. This primitive fixes this.
+The program above outputs `[42, 42]`. This primitive is necessary because, in Formality-Core, any fixed-size data structure can be natively copied without "boxes" (which will be explained next), with the only exception being native numbers. This primitive fixes this.
 
 [< Lets and Defs](https://github.com/moonad/Formality-Core/wiki/Lets-and-Defs)  |  [Dups and Boxes >](https://github.com/moonad/formality-core/wiki/Dups-and-Boxes)

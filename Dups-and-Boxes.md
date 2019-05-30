@@ -15,22 +15,22 @@ As mentioned, `let`s and `def`s are very useful for improving your code organiza
 
 ```javascript
 def main:
-  let num = {{1 + 2} + {3 + 4}}
-  &(num, num)
+  let num = ||1 + 2| + |3 + 4||
+  [num, num]
 ```
 
 The program above is equivalent to:
 
 ```javascript
 def main:
-  &({{1 + 2} + {3 + 4}}, {{1 + 2} + {3 + 4}})
+  [||1 + 2| + |3 + 4||, ||1 + 2| + |3 + 4||]
 ```
 
-And, as such, wastefully evaluates `{{1 + 2} + {3 + 4}}` twice. One of the nice things about Formality-Core is that it has a very clear cost model, so we can precisely measure this problem. Save the program above and run it with `fmc -ns main`. The `-ns` flags ask `fmc` to run your program with interaction net system (instead of interpreter), and to output the number of "rewrites" needed to fully execute it. Rewrites are lightweight, constant-spacetime operations. In other words, this number is a very good measure of the complexity of the program. A program that takes `400` rewrites is roughly 2x slower than one that takes `200`, and so on. The program above needs `12` rewrites:
+And, as such, wastefully evaluates `||1 + 2| + |3 + 4||` twice. One of the nice things about Formality-Core is that it has a very clear cost model, so we can precisely measure this problem. Save the program above and run it with `fmc -ns main`. The `-ns` flags ask `fmc` to run your program with interaction net system (instead of interpreter), and to output the number of "rewrites" needed to fully execute it. Rewrites are lightweight, constant-spacetime operations. In other words, this number is a very good measure of the complexity of the program. A program that takes `400` rewrites is roughly 2x slower than one that takes `200`, and so on. The program above needs `12` rewrites:
 
 ```bash
 $ fmc -ns main
-&(10,10)
+[10,10]
 {
   "rewrites": 12,
   "passes": 6
@@ -52,7 +52,7 @@ In the program above, the string literal is inside of a box. You can put boxes a
 
 ```javascript
 def main:
-  # &(##1, &(2, #"a cat"))
+  # [##1, [2, #"a cat"]]
 ```
 
 The program above puts 4 boxes in different places. If we use the analogy that *"a box is like an array with one element"*, then it could be written in Python as:
@@ -60,7 +60,7 @@ The program above puts 4 boxes in different places. If we use the analogy that *
 ```python
 # Python "equivalent"
 def main():
-  print [([[1]], (2, ["a cat"]))]
+  print ([[1]], (2, ["a cat"]))
 ```
 
 ## Duplications
@@ -69,14 +69,14 @@ The reason boxes exist is to enable Formality-Core's explicit duplications, whic
 
 ```javascript
 def main:
-  dup num = #{{1 + 2} + {3 + 4}}
-  # &(num, num)
+  dup num = #||1 + 2| + |3 + 4||
+  # [num, num]
 ```
 
-As you can see, this is very similar to the first program presented, with two differences: the `dup` keyword is used instead of `let`, and there is a box (`#`) wrapping the duplicated value and the result. The effect of `dup` is that it takes a boxed value (in this case, `#{{1 + 2} + {3 + 4}}`), unboxes it (obtaining `{{1 + 2} + {3 + 4}}`) and replaces every occurrence of `num` by a copy. The result of this program is, ignoring the box, the same as:
+As you can see, this is very similar to the first program presented, with two differences: the `dup` keyword is used instead of `let`, and there is a box (`#`) wrapping the duplicated value and the result. The effect of `dup` is that it takes a boxed value (in this case, `#||1 + 2| + |3 + 4||`), unboxes it (obtaining `||1 + 2| + |3 + 4||`) and replaces every occurrence of `num` by a copy. The result of this program is, ignoring the box, the same as:
 
 ```javascript
-# &(10,10)
+# [10,10]
 {
   "rewrites": 7,
   "passes": 5
@@ -95,17 +95,17 @@ This is the stratification condition and it essentially causes Formality-Core pr
 
 ```javascript
 def main:
-  &(0, &(#1, #&(#2, ##3)))
+  [0, [#1, #[#2, ##3]]]
 ```
 
-Here, the number `0` isn't wrapped by any box. As such, it is on `layer 0`. The number `1` is wrapped by one box, so it is on `layer 1`. The entire `&(#2, ##3)` pair is wrapped by one box, so, `2` is wrapped by 2 boxes in total and, thus, is on `layer 2`, while `3` is wrapped by 3 boxes in total and, thus, is on `layer 3`. 
+Here, the number `0` isn't wrapped by any box. As such, it is on `layer 0`. The number `1` is wrapped by one box, so it is on `layer 1`. The entire `[#2, ##3]` pair is wrapped by one box, so, `2` is wrapped by 2 boxes in total and, thus, is on `layer 2`, while `3` is wrapped by 3 boxes in total and, thus, is on `layer 3`. 
 
 What the stratification condition says is that a term can never migrate from a layer to another. This means that the program below is not legal:
 
 ```javascript
 def main:
   dup num = # 42
-  &(num, num)
+  [num, num]
 ```
 
 Because, before reduction, `42` is on `layer 1`, but, after reduction, it would be on `layer 0`. This can't happen. If you try to run the program above, it will present a compile-time error. Similarly, the program below is illegal too:
@@ -113,7 +113,7 @@ Because, before reduction, `42` is on `layer 1`, but, after reduction, it would 
 ```javascript
 def main:
   dup num = # 42
-  ## &(num, num)
+  ## [num, num]
 ```
 
 Because, if we evaluated it, `42` would migrate from `layer 1` to `layer 2`, which can't happen. Trying to run it would result in a compile-time error too. This program is correct:
@@ -121,7 +121,7 @@ Because, if we evaluated it, `42` would migrate from `layer 1` to `layer 2`, whi
 ```javascript
 def main:
   dup num = # 42
-  # &(num, num)
+  # [num, num]
 ```
 
 Because each occurrence of `num` is on `layer 1`, which is the same layer where `42` is from. This program is also correct:
@@ -129,7 +129,7 @@ Because each occurrence of `num` is on `layer 1`, which is the same layer where 
 ```javascript
 def main:
   dup num = # 42
-  &(#num, #num)
+  [#num, #num]
 ```
 
 Because, once again, each occurrence of `num` is on `layer 1`. This means you're able to place boxes as you wish, as long as it doesn't break the stratification condition. 
