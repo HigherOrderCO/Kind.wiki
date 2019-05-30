@@ -6,10 +6,10 @@ Formality-Core (FMC) is a minimal, efficient functional programming language des
 // Sums all numbers from 0 to 65536 (2**16) in parallel
 // Uses `map_reduce` from http://tiny.cc/fmc_map_reduce
 def main:
-  let map = [i] i
-  let red = [a] [b] {a + b}
+  let map = {i} i
+  let red = {a b} |a + b|
   let sum = (map_reduce ~16 ##map ##red)
-  &("Sum from 0 from 65536 is:", sum)
+  ["Sum from 0 from 65536 is:", sum]
 ```
 
 In order for all that to be possible, FMC makes some fundamental changes to the memory model behind the λ-calculus, allowing it to be compatible with an optimal functional runtime known as [Lamping's Abstract Algorithm](https://medium.com/@maiavictor/solving-the-mystery-behind-abstract-algorithms-magical-optimizations-144225164b07), which is based on a beautiful model of computation, [Interaction-Nets](https://pdfs.semanticscholar.org/1731/a6e49c6c2afda3e72256ba0afb34957377d3.pdf). The most important change is the fact its lambdas are affine: a lambda-bound variables can't be used more than once. At first, this sounds like an extreme limitation, but this is mitigated by FMC's boxed duplication system. It allows you to perform efficient, lazy deep copies of arbitrary values, as long as you respect certain structural restrictions. 
