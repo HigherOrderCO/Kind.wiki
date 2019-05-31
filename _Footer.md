@@ -1,1 +1,1 @@
-Formality-Core v0.1.35
+Formality-Core v0.1.36
