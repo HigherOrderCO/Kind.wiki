@@ -55,8 +55,8 @@ def square: {x}
   |x ** 2|
 
 def square: {x}
-  get [x0, x1] = cpy x
-  |x0 * x1|
+  cpy x = x
+  |x * x|
 
 def square: {x}
   dup n = x

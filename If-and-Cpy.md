@@ -5,7 +5,7 @@ Formality-Core has 2 extra primitives to deal with numbers:
 syntax | effect
 --- | ---
 `if n p` | If `n == 0`, evaluates to `snd p`, else, evaluates to `fst p`
-`cpy n` | Given a number `n`, returns `[n, n]`
+`dup x = n ...` | Makes multiple copies of the number `n` as `x`
 
 It also has an alternative syntax for the creation of pairs:
 
@@ -30,13 +30,14 @@ def main:
 
 ## Cpy
 
-There is also a syntax to clone a number, creating a pair with two copies of it:
+There is also a syntax to clone a number, creating multiple copies of it:
 
 ```javascript
 def main:
-  cpy 42
+  cpy x = 42
+  [x, |x + x|]
 ```
 
-The program above outputs `[42, 42]`. This primitive is necessary because, in Formality-Core, any fixed-size data structure can be natively copied without "boxes" (which will be explained next), with the only exception being native numbers. This primitive fixes this.
+The program above outputs `[42, 84]`. This primitive is necessary because, in Formality-Core, any fixed-size data structure can be natively copied without "boxes" (which will be explained next), with the only exception being native numbers. This primitive fixes this, allowing numbers to be copied without boxes.
 
 [< Lets and Defs](https://github.com/moonad/Formality-Core/wiki/Lets-and-Defs)  |  [Dups and Boxes >](https://github.com/moonad/formality-core/wiki/Dups-and-Boxes)

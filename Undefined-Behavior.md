@@ -6,17 +6,21 @@ The `cpy` primitive, in particular, is worth noting. If you try to copy a lambda
 
 ```javascript
 def main:
-  cpy {x}x
+  cpy f = {x}x
+  f
 ```
 
 Will output `[{x}x, {x}x]` if evaluated with interaction nets. This doesn't mean you can use `cpy` to copy anything other than native numbers. Here, for example, is a very problematic term:
 
 ```javascript
 def main:
-  cpy {x} cpy x
+  cpy square = {x} 
+    cpy x = x
+    |x * x|
+  [(square 2), (square 3)]
 ```
 
-If you try to evaluate it with interaction nets, it will cause a stack overflow and crash! The technical reason is that this program has two duplication nodes of identical labels pointing to themselves. They interfere destructively, getting the interaction net system into a corrupt state which doesn't correspond to a Formality-Core term, which crashes the read-back procedure. 
+If you try to evaluate it with interaction nets, it will output `[6,6]`, which is not the "expected" result! The technical reason is that this program has two duplication nodes of identical labels pointing to themselves. They interfere destructively, getting the interaction net system into a corrupt state which may behave unpredictably. 
 
 Similar situations can happen when trying to duplicate a term that isn't inside a box. Boxes are fully erased after compilation, so, interaction nets won't display a nice error message in those cases. Instead, they will go ahead copying the unboxed lambda, and anything can happen afterwards. Be very cautious with copies and always use the interpreter to make sure you're not trying to copy an unboxed value!
 
