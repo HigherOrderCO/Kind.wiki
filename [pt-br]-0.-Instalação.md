@@ -9,4 +9,4 @@ fmc
 
 Se aparecer nossas instruções no Terminal, o Formality-Core foi instalado com sucesso em seu sistema. Se você tiver algum problema durante este processo, por favor [abrir uma issue] (https://github.com/moonad/formality-core/issues).
 
-[< Por que Formality Core?](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-Por-que-Formality-Core%3F)  |  [Hello, World! >](https://github.com/moonad/formality-core/wiki/Hello,-world!)
+[< Por que Formality Core?](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-Por-que-Formality-Core%3F)  |  [Hello, World! >](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-1.-Hello,-World!)
