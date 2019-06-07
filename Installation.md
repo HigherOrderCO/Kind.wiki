@@ -14,4 +14,4 @@ If you see our command-line instructions, Formality-Core has been successfully i
 
 
 
-[< Installation](https://github.com/moonad/formality-core/wiki/Installation)  |  [Hello World >](https://github.com/moonad/formality-core/wiki/Hello,-world!)
+[< Why Formality](https://github.com/moonad/formality-core/wiki)  |  [Hello World >](https://github.com/moonad/formality-core/wiki/Hello,-world!)
