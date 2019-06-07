@@ -39,4 +39,4 @@ maior-que | `\|x > y\|` | `x > y ? 1 : 0`
 menor-que | `\|x < y\|` | `x < y ? 1 : 0`
 igual | `\|x == y\|` | `x === y ? 1 : 0`
 
-[< Hello, World](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-1.-Hello,-World!)  |  [Par >](https://github.com/moonad/formality-core/wiki/Pairs)
+[< Hello, World](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-1.-Hello,-World!)  |  [Pares >](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-3.-Pares)
