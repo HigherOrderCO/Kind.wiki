@@ -7,4 +7,4 @@ def main:
 
 Salve como `main.fmc` e usando o terminal, vá para o diretório onde você salvou o arquivo, então execute-o com o `fmc main`. Se você ver "Hello, world!" no seu terminal, então funcionou. Você também pode inserir apenas `fmc` para ver a lista de opções. Oferecemos suporte a vários evaluators, incluindo um interpretador, lazy/strict interaction net e até closures nativas de JS, todos com características diferentes.
 
-[< Instalação](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-0.-Instalação)  |  [Números e Operadores >](https://github.com/moonad/formality-core/wiki/Numbers-and-Operators)
+[< Instalação](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-0.-Instalação)  |  [Números e Operadores >](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-2.-Números-e-operadores)
