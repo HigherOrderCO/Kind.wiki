@@ -2,21 +2,21 @@
 
 Formality-Core includes native unsigned 32-bit numbers and numeric operations. Numbers are written as usual. Test it by running:
 
-```
+```javascript
 def main:
   1234
 ```
 
 Numeric operations are similar to the ones found in most programming languages, except that there is no operator precedence. Instead, **all** numeric operations must be wrapped by a `||`. For example, to compute `2 + 2`, you'd write:
 
-```
+```javascript
 def main:
   |2 + 2|
 ```
 
 And the dot product of `[1,2,3]` and `[4,5,6]` would be written as:
 
-```
+```javascript
 def main:
   |||1 * 4| + |2 * 5|| + |3 * 6||
 ```
