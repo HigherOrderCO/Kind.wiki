@@ -76,5 +76,4 @@ def main:
 
 E assim teremos `1`.
 
-[< Números e operadores](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-2.-Números-e-operadores)  |  [Lets and Defs >](https://github.com/moonad/formality-core/wiki/Lets-and-Defs)
-
+[< Números e operadores](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-2.-Números-e-operadores)  |  [Lets e Defs >](https://github.com/moonad/Formality-Core/wiki/%5Bpt-br%5D-4.-Lets-e-Defs)
