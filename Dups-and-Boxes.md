@@ -9,7 +9,7 @@ syntax | effect
 
 In order to explain how those work, let's make a quick detour and explain about complexity.
 
-## Measuring complexity
+### Measuring complexity
 
 As mentioned, `let`s and `def`s are very useful for improving your code organization, but they have no computational effect, i.e., they disappear after parsing. This may cause your program to duplicate work. For example:
 
@@ -39,7 +39,7 @@ $ fmc -ns main
 
 In order to avoid this waste and copy/clone values efficiently, Formality-Core includes a boxed duplication system, which we'll explain now. The first thing to learn about is boxes. 
 
-## Boxes
+### Boxes
 
 Boxes are like containers with only one element. You can put any term inside a box using the `#` syntax. For example:
 
@@ -63,7 +63,7 @@ def main():
   print ([[1]], (2, ["a cat"]))
 ```
 
-## Duplications
+### Duplications
 
 The reason boxes exist is to enable Formality-Core's explicit duplications, which are essentially deep copies of arbitrary values. To perform those, you must use the `dup` syntax:
 
@@ -85,7 +85,7 @@ As you can see, this is very similar to the first program presented, with two di
 
 Except that now it needed roughly half of the rewrites and, thus, it is twice as fast. This is because duplications are done optimally, so, in this case, the additions were performed before duplicating. This is, of course, a simple example, but in more complex, highly functional programs, clever usage of `dup` can amount to huge, asymptotical speedups. 
 
-## The stratification condition
+### The stratification condition
 
 Sadly, in order to use `dup`, there is an important condition that must be met:
 
