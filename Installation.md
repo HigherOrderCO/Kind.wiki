@@ -10,8 +10,8 @@ This should install it. In order to test if it worked, type:
 fmc
 ```
 
-If you see our command-line instructions, Formality-Core has been successfully installed in your system. If you have any problem during this process, please [open an issue](https://github.com/moonad/formality-core/issues).
+If you see our command-line instructions, Formality-Core has been successfully installed in your system. If you have any problem during this process, please [open an issue](https://github.com/moonad/Formality-JavaScript/issues).
 
 
 
-[< Why Formality](https://github.com/moonad/formality-core/wiki)  |  [Hello World >](https://github.com/moonad/formality-core/wiki/Hello,-world!)
+[< Why Formality](https://github.com/moonad/Formality-JavaScript/wiki)  |  [Hello World >](https://github.com/moonad/Formality-JavaScript/wiki/Hello,-world!)
