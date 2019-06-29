@@ -40,4 +40,4 @@ def main:
 
 The program above outputs `[42, 84]`. This primitive is necessary because, in Formality-Core, any fixed-size data structure can be natively copied without "boxes" (which will be explained next), with the only exception being native numbers. This primitive fixes this, allowing numbers to be copied without boxes.
 
-[< Lets and Defs](https://github.com/moonad/Formality-Core/wiki/Lets-and-Defs)  |  [Dups and Boxes >](https://github.com/moonad/formality-core/wiki/Dups-and-Boxes)
+[< Lets and Defs](https://github.com/moonad/Formality-JavaScript/wiki/Lets-and-Defs)  |  [Dups and Boxes >](https://github.com/moonad/Formality-JavaScript/wiki/Dups-and-Boxes)
