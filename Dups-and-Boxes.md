@@ -136,4 +136,4 @@ Because, once again, each occurrence of `num` is on `layer 1`. This means you're
 
 The stratification condition is what allows Formality-Core to be evaluated by the fastest interaction-net reduction algorithm known, dispensing the expensive "bookkeeping mechanism" used by other optimal evaluators.
 
-[< If and Cpy](https://github.com/moonad/Formality-Core/wiki/If-and-Cpy)  |  [Lambdas and Affinity >](https://github.com/moonad/formality-core/wiki/Lambdas-and-Affinity)
+[< If and Cpy](https://github.com/moonad/Formality-JavaScript/wiki/If-and-Cpy)  |  [Lambdas and Affinity >](https://github.com/moonad/Formality-JavaScript/wiki/Lambdas-and-Affinity)
