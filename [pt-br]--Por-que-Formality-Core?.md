@@ -14,6 +14,6 @@ Para que tudo isso seja possível, o FMC faz algumas mudanças fundamentais no m
 
 Formality-Core é muito semelhante ao Rust. A principal diferença é que o Rust atenua as limitações de affine lambdas com um sistema de propriedade complexo que inclui empréstimos, vidas úteis, referências mutáveis. Por sua vez, no FMC você é incentivado a simplesmente `.clone()` estruturas sempre que precisar. Devido ao tempo de execução da interaction-net subjacente, essas cópias são executadas lazily, granularmente e em paralelo. Elas são, portanto, muito menos caras do que um `.clone()` em Rust (e geralmente gratuito).
 
-![FM Interaction Net](https://github.com/moonad/formality-core/raw/master/images/inet-simulation.gif)
+![FM Interaction Net](https://github.com/moonad/formality/raw/master/docs/images/inet-simulation.gif)
 
 [Instalação >](https://github.com/moonad/formality-core/wiki/aa)
