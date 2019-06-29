@@ -67,4 +67,4 @@ The first two are preferable because they avoid using boxes. A general rule is: 
 
 Despite affine lambdas being somewhat hard to work with, they're part of the reason Formality has so great computational characteristics. Moreover, they're not as restrictive as they seem. In fact, almost any non-terminating program that you'd use in practice can be written in Formality-Core with clever use of boxes (technically, any one that terminates in `2^(2^(2^...n))` steps, where `n` is the program size and the number of `2`s is equal to its depth).
 
-[< Dups and Boxes](https://github.com/moonad/Formality-Core/wiki/Dups-and-Boxes) | [Data types >](https://github.com/moonad/formality-core/wiki/Datatypes)
+[< Dups and Boxes](https://github.com/moonad/Formality-JavaScript/wiki/Dups-and-Boxes) | [Data types >](https://github.com/moonad/Formality-JavaScript/wiki/Datatypes)
