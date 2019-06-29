@@ -81,4 +81,4 @@ def main:
 
 The program above outputs `1`.
 
-[< Numbers and Operators](https://github.com/moonad/Formality-Core/wiki/Numbers-and-Operators)  |  [Lets and Defs >](https://github.com/moonad/formality-core/wiki/Lets-and-Defs)
+[< Numbers and Operators](https://github.com/moonad/Formality-JavaScript/wiki/Numbers-and-Operators)  |  [Lets and Defs >](https://github.com/moonad/Formality-JavaScript/wiki/Lets-and-Defs)
