@@ -20,4 +20,4 @@ Here is an brief illustration of the process of compiling a Formality-Core term 
 
 ![FM Interaction Net](https://github.com/moonad/Elementary-Affine-Net-Render/blob/master/nasic-render.gif)
 
-[Installation >](https://github.com/moonad/Formality-JavaScript/wiki/Installation)
+[Installation >](https://github.com/moonad/Formality/wiki/Installation)

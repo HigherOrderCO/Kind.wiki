@@ -24,4 +24,4 @@ If you try to evaluate it with interaction nets, it will output `[6,6]`, which i
 
 Similar situations can happen when trying to duplicate a term that isn't inside a box. Boxes are fully erased after compilation, so, interaction nets won't display a nice error message in those cases. Instead, they will go ahead copying the unboxed lambda, and anything can happen afterwards. Be very cautious with copies and always use the interpreter to make sure you're not trying to copy an unboxed value!
 
-[< Bounded Loops and Recursion](https://github.com/moonad/Formality-JavaScript/wiki/Bounded-Loops-and-Recursion) | [Formality Interaction Nets >](https://github.com/moonad/Formality-JavaScript/wiki/Formality-Interaction-Net-System-(FINS))
+[< Bounded Loops and Recursion](https://github.com/moonad/Formality/wiki/Bounded-Loops-and-Recursion) | [Formality Interaction Nets >](https://github.com/moonad/Formality/wiki/Formality-Interaction-Net-System-(FINS))

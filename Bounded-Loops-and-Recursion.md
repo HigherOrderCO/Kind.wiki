@@ -61,4 +61,4 @@ def main:
 
 Here, `Node` and `Leaf` are Scott-Encoded constructors, and `FNode` and `FLeaf` are Church-Encoded constructors, as defined on the last section. Notice how `tree_fold` needed to know the size of the input tree (`7`). This is because the Church-Encoded Nat `7` is used to unroll `func` up to a depth of `7`, essentially emulating a recursive function with a bounded number of iterations. With this technique, arbitrary recursive functions can be defined, as long as you put a "gas limit" on how much work they can perform.
 
-[< Datatypes](https://github.com/moonad/Formality-JavaScript/wiki/Datatypes) | [Undefined Behaviour >](https://github.com/moonad/Formality-JavaScript/wiki/Undefined-Behavior)
+[< Datatypes](https://github.com/moonad/Formality/wiki/Datatypes) | [Undefined Behaviour >](https://github.com/moonad/Formality/wiki/Undefined-Behavior)

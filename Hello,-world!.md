@@ -7,4 +7,4 @@ def main:
 
 Save this as `main.fmc` and using the terminal, go to the directory where you saved the file, then run it with `fmc main`. If you see `"Hello, world!"` in your terminal, then it worked. You can also enter just `fmc` for a list of options. We support multiple evaluators, including an interpreter, lazy/strict interaction-nets and even native JS closures, all with different characteristics. 
 
-[< Installation](https://github.com/moonad/Formality-JavaScript/wiki/Installation)  |  [Numbers and Operators >](https://github.com/moonad/Formality-JavaScript/wiki/Numbers-and-Operators)
+[< Installation](https://github.com/moonad/Formality/wiki/Installation)  |  [Numbers and Operators >](https://github.com/moonad/Formality/wiki/Numbers-and-Operators)
