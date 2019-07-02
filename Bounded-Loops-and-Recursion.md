@@ -1,6 +1,6 @@
 ## Bounded Loops
 
-Other than folds, Church-Encodings can also be used to implement bounded loops and recursion. Bounded-loops can be represented as such:
+Formality-Core uses Church-Encodings to implement bounded loops and recursion. Church-Encodings are is out of scope of this tutorial, but, for now, you can use this helper `for` function to perform loops, as illustrated below:
 
 ```javascript
 def for: {numb init loop stop}
@@ -16,24 +16,13 @@ def main:
   (for ~10 init loop stop)
 ```
 
-To explain why this works, notice the `~10` above. This is a built-in syntax, which desugars to Church-Encoded Nat `10`. Note that it differs slightly from the encoding presented on the last section. For example, `~3` is not desugared to:
-
-```javascript
-{succ zero}
-  dup succ = succ
-  dup zero = zero
-  # (succ (succ (succ zero)))
-```
-
-Instead, it becomes:
+Notice the `~10` above. This built-in syntax desugars to Church-Encoded Nat `10`, which is used by `for` to "fuel" the iterations of the loop. Just for the sake of illustration, `~3` becomes:
 
 ```javascript
 {succ}
   dup succ = succ
   # {zero} (succ (succ (succ zero)))
 ```
-
-This is more flexible for non-important reasons (it allows `fold n succ` to return a `!(Nat -> Nat)` function instead of a `!Nat -> !Nat` function, with `!` being the type of a box). In any case, this encoding essentially allows us to repeatedly apply a function `n` times to a value. As such, by setting an "initial state" (`init`), a "step procedure" (`loop`) and something to do once the loop is done (`stop`), we're able to emulate bounded for-loops. The `for` function merely organizes those functions more aesthetically. 
 
 ## Bounded Recursion
 
@@ -59,6 +48,6 @@ def main:
   # (fold tree)
 ```
 
-Here, `Node` and `Leaf` are Scott-Encoded constructors, and `FNode` and `FLeaf` are Church-Encoded constructors, as defined on the last section. Notice how `tree_fold` needed to know the size of the input tree (`7`). This is because the Church-Encoded Nat `7` is used to unroll `func` up to a depth of `7`, essentially emulating a recursive function with a bounded number of iterations. With this technique, arbitrary recursive functions can be defined, as long as you put a "gas limit" on how much work they can perform.
+Here, `Node` and `Leaf` are Scott-Encoded constructors, and `FNode` and `FLeaf` are Church-Encoded constructors, as defined on the last section. Notice how `tree_fold` needed to know the size of the input tree (`7`). This is because the Church-Encoded Nat `7` is used to unroll `func` up to a depth of `7`, essentially emulating a recursive function with a bounded number of iterations. With this technique, arbitrary recursive functions can be defined, as long as you put a "gas limit" on how much work they can perform. Again, an in-depth explanation of how those work is outside the scope of this reference for now, but we'll be complementing it soon.
 
 [< Datatypes](https://github.com/moonad/Formality/wiki/Datatypes) | [Undefined Behaviour >](https://github.com/moonad/Formality/wiki/Undefined-Behavior)
