@@ -20,11 +20,13 @@
 
 [7. Lambdas and Affinity](https://github.com/moonad/Formality/wiki/Lambdas-and-Affinity)
 
-[8. Datatypes](https://github.com/moonad/Formality/wiki/Datatypes)
+[8. Bounded Loops and Recursion](https://github.com/moonad/Formality/wiki/Bounded-Loops-and-Recursion)
 
-[9. Bounded Loops and Recursion](https://github.com/moonad/Formality/wiki/Bounded-Loops-and-Recursion)
+[9. Undefined Behavior](https://github.com/moonad/Formality/wiki/Undefined-Behavior)
 
-[10. Undefined Behavior](https://github.com/moonad/Formality/wiki/Undefined-Behavior)
+#### Techniques
+
+[0. Datatypes](https://github.com/moonad/Formality/wiki/Datatypes)
 
 #### Runtime
 
