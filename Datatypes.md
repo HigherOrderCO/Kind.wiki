@@ -1,10 +1,10 @@
 ## Datatypes
 
-Most traditional functional languages of the Haskell/ML family feature algebraic datatypes, or ADTs. Those are essentially the bread-and-butter of functional programming. From Lists to Trees to Monads, every data structure in those languages is an ADT. Formality-Core does not include native ADTs; instead, it provides the building blocks for the user to assemble their own datatypes. This is important when it comes to interaction net compilation because the same data structure could be represented in different ways, with different runtime characteristics, each one having benefits and drawbacks. Being explicit about them allows the programmer to have control over the runtime behavior of their programs.
+Most traditional functional languages of the Haskell/ML family feature algebraic datatypes or ADTs. Those are essentially the bread-and-butter of functional programming. From Lists to Trees to Monads, every data structure in those languages is an ADT. Formality-Core does not include native ADTs; instead, it provides the building blocks for the user to assemble their own datatypes. This is important when it comes to interaction net compilation because the same data structure could be represented in different ways, with different runtime characteristics, each one having benefits and drawbacks. Being explicit about them allows the programmer to have control over the runtime behavior of their programs.
 
 ## Scott-Encoding
 
-The Scott-Encoding represents ADTs as a series of lambdas. It doesn't involve boxes and behave almost identically to traditional ADTs. The advantage of Scott-Encoded datatypes is that they have O(1) elimination, i.e., pattern-matching is a constant-time operation. The disadvantage is that, since Formality-Core is terminating, you can't iterate/recurse over them directly; instead, you need to use a Church-Encoded helpers. The best way to explain a λ-encoding is by example and comparison, so, here are bools, pairs and trees, with their Haskell-equivalents:
+The Scott-Encoding represents ADTs as a series of lambdas. It doesn't involve boxes and behaves almost identically to traditional ADTs. The advantage of Scott-Encoded datatypes is that they have O(1) elimination, i.e., pattern-matching is a constant-time operation. The disadvantage is that, since Formality-Core is terminating, you can't iterate/recurse over them directly; instead, you need to use Church-Encoded helpers. The best way to explain a λ-encoding is by example and comparison, so, here are bools, pairs, and trees, with their Haskell-equivalents:
 
 ```javascript
 // ::::::::::
@@ -142,4 +142,4 @@ def main:
 
 Notice how, unlike on the Scott-Encoded versions, here we are able to fold over the structures, summing all their contained values. Moreover, due to the use of boxes, elements contained by a Church-Encoded structure must always be one layer above than them, which, by consequence, means that results of folds are one layer above too.
 
-[< Lambdas and Affinity](https://github.com/moonad/Formality/wiki/Lambdas-and-Affinity) | [Bounded Loops and Recursion >](https://github.com/moonad/Formality/wiki/Bounded-Loops-and-Recursion)
+
