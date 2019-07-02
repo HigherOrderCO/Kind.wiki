@@ -1,4 +1,4 @@
-## Bounded Loops
+## Loops and Recursion
 
 Formality-Core uses Church-Encodings to implement bounded loops and recursion. Church-Encodings are is out of scope of this tutorial, but, for now, you can use this helper `for` function to perform loops, as illustrated below:
 
@@ -50,4 +50,4 @@ def main:
 
 Here, `Node` and `Leaf` are Scott-Encoded constructors, and `FNode` and `FLeaf` are Church-Encoded constructors, as defined on the last section. Notice how `tree_fold` needed to know the size of the input tree (`7`). This is because the Church-Encoded Nat `7` is used to unroll `func` up to a depth of `7`, essentially emulating a recursive function with a bounded number of iterations. With this technique, arbitrary recursive functions can be defined, as long as you put a "gas limit" on how much work they can perform. Again, an in-depth explanation of how those work is outside the scope of this reference for now, but we'll be complementing it soon.
 
-[< Datatypes](https://github.com/moonad/Formality/wiki/Datatypes) | [Undefined Behaviour >](https://github.com/moonad/Formality/wiki/Undefined-Behavior)
+[< Lambdas and Affinity](https://github.com/moonad/Formality/wiki/Lambdas-and-Affinity) | [Undefined Behaviour >](https://github.com/moonad/Formality/wiki/Undefined-Behavior)
