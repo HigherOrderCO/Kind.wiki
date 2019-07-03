@@ -1,6 +1,6 @@
 ## Loops and Recursion
 
-Formality-Core uses Church-Encodings to implement bounded loops and recursion. Church-Encodings are is out of scope of this tutorial, but, for now, you can use this helper `for` function to perform loops, as illustrated below:
+Formality-Core uses Church-Encodings to implement bounded loops and recursion. Church-Encodings are beyond the scope of this tutorial, but, for now, you can use this helper `for` function to perform loops, as illustrated below:
 
 ```javascript
 def for: {numb init loop stop}
