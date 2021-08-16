@@ -1,1 +1,1 @@
-Our Wiki became a Read the Docs, [check it](https://docs.formality-lang.org/en/latest/)!
+Oops nothing to see here yet.
