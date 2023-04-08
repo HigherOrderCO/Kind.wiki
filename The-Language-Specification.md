@@ -44,6 +44,8 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
       - Match expression
       - If expression
       - Do expression
+        - Return statement
+        - Ask statement
       - List expression
       - Pair expression
       - Sigma expression
