@@ -2,12 +2,12 @@ This is a draft for the `0.4` version of the Kind language specification, it's m
 
 This document is influenced by the Ferrocene Specification, The Ada Reference Manual, the Rust language reference and the Haskell 2010 Reference guide.
 
-## 1.1 Scope
+## 1.1. Scope
 - This document specifies the syntax and the semantics of programs written in the programming language Kind and it's implemented as a whole with some modifications by the `kindc` compiler that is on hosted on GitHub under the `HIgherOrderCO` organization.
 - This document does not specifies how programs are compiled to any particular backend, how they're interpreted in this specific backend, how things are translated to any specific IR, just how they're equivalent to some other constructions of the language.
 - This document does not specifies how external effects interacts with the underlying machine in order to make it independent of a machine and just an abstract specification.
 
-## 1.2 Structure
+## 1.2. Structure
 - Introduction
 - Chapter 1. General
   - 1.1. Scope
