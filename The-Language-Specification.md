@@ -26,6 +26,8 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
     - 3.2.1. Arguments
       - 3.2.1.1 Strictness, Erasability and Hidability
     - 3.2.1. Functions Rules and Signatures
+      - Default parameters
+      - Absurd Rule 
     - 3.2.2. Types and Records
     - 3.2.3. Attributes
     - 3.2.4. Commands
@@ -36,6 +38,7 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
     - Numeric Literals
   - 3.4. Expressions 
     - Function calls
+      - Named arguments
     - Lightweight lambdas
     - Pi type
     - Sigma type
