@@ -26,9 +26,11 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
     - 3.2.1. Arguments
     - 3.2.1. Functions Rules and Signatures
     - 3.2.2. Types and Records
-    - 3.3.3. Attributes
-    - 3.3.4. Commands
+    - 3.2.3. Attributes
+    - 3.2.4. Commands
   - 3.3. Literals
+    - Type Literals
+    - Numeric Literals
   - 3.4. Expressions 
     - Function calls
     - Lightweight lambdas
