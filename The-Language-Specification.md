@@ -39,7 +39,7 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
   - 3.4. Expressions 
     - Function calls
       - Named arguments
-      - 
+      - Lambda Injection
     - Lightweight lambdas
     - Pi type
     - Sigma type
