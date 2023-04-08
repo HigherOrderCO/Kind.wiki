@@ -5,7 +5,7 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
 ## 1.1 Scope
 - This document specifies the syntax and the semantics of programs written in the programming language Kind and it's implemented as a whole with some modifications by the `kindc` compiler that is on hosted on GitHub under the `HIgherOrderCO` organization.
 - This document does not specifies how programs are compiled to any particular backend, how they're interpreted in this specific backend, how things are translated to any specific IR, just how they're equivalent to some other constructions of the language.
-- This document does not specifies how external effects effects interacts with the underlying machine in order to make it independent of a machine and just an abstract specification.
+- This document does not specifies how external effects interacts with the underlying machine in order to make it independent of a machine and just an abstract specification.
 
 ## 1.2 Structure
 - Introduction
@@ -20,13 +20,36 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
   - 2.5. Reserved Words
 - Chapter 3. Syntax Grammar
   - 3.1. Module
+    - 3.1.1 Use aliases
   - 3.2. Declarations
+    - 3.2.1. Arguments
     - 3.2.1. Functions Rules and Signatures
     - 3.2.2. Types and Records
+    - 3.3.3. Attributes
+    - 3.3.4. Commands
   - 3.3. Literals
   - 3.4. Expressions 
-    - Function calls and Lightweight lambdas
-    - Open expression
-    - Match expression
-    - If expression
+    - Function calls
+    - Lightweight lambdas
+    - Pi type
+    - Sigma type
+    - Let binding
+    - Type annotation
+    - Binary operations
+    - Substitutions
+    - Field accessor
+    - Syntax sugars
+      - Open
+      - Match
+      - If
+      - Do
+      - List
+      - Pair
+      - Sigma
+  - 3.5 Patterns
+    - Constructor pattern
+    - Variable pattern
+    - Absurd pattern
+    - List pattern
+    - Pair pattern
     - 
