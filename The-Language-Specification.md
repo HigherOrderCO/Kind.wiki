@@ -20,7 +20,8 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
   - 2.5. Reserved Words
 - Chapter 3. Syntax Grammar
   - 3.1. Module
-    - 3.1.1 Use aliases
+    - 3.1.1 Shebang
+    - 3.1.2 Use aliases
   - 3.2. Declarations
     - 3.2.1. Arguments
     - 3.2.1. Functions Rules and Signatures
@@ -39,17 +40,16 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
     - Substitutions
     - Field accessor
     - Syntax sugars
-      - Open
-      - Match
-      - If
-      - Do
-      - List
-      - Pair
-      - Sigma
+      - Open expression
+      - Match expression
+      - If expression
+      - Do expression
+      - List expression
+      - Pair expression
+      - Sigma expression
   - 3.5 Patterns
     - Constructor pattern
     - Variable pattern
     - Absurd pattern
     - List pattern
     - Pair pattern
-    - 
