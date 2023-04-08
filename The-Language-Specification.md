@@ -24,10 +24,13 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
     - 3.1.2 Use aliases
   - 3.2. Declarations
     - 3.2.1. Arguments
+      - 3.2.1.1 Strictness, Erasability and Hidability
     - 3.2.1. Functions Rules and Signatures
     - 3.2.2. Types and Records
     - 3.2.3. Attributes
     - 3.2.4. Commands
+      - 3.3.5. Eval and Print
+      - 3.3.6. Widget
   - 3.3. Literals
     - Type Literals
     - Numeric Literals
@@ -57,3 +60,7 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
     - Absurd pattern
     - List pattern
     - Pair pattern
+    - Named patterns
+    - Literal Patterns
+    - Rest patterns
+    - Wildcards 
