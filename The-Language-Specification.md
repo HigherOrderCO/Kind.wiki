@@ -4,6 +4,27 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
 
 ## 1.1 Scope
 - This document specifies the syntax and the semantics of programs written in the programming language Kind and it's implemented as a whole with some modifications by the `kindc` compiler that is on hosted on GitHub under the `HIgherOrderCO` organization.
-- This document does not specifies how programs are compiled to any particular backend, how they're interpreted in this specific backend, how things are translated to any specific IR.
+- This document does not specifies how programs are compiled to any particular backend, how they're interpreted in this specific backend, how things are translated to any specific IR, just how they're equivalent to some other constructions of the language.
+- This document does not specifies how external effects effects interacts with the underlying machine in order to make it independent of a machine and just an abstract specification.
 
-WIP
+## 1.2 Structure
+- Introduction
+- Chapter 1. General
+  - 1.1. Scope
+  - 1.2. Structure
+- Chapter 2. Lexical Grammar
+  - 2.1. Character Set
+  - 2.2. Identifiers
+  - 2.3. Literals
+  - 2.4. Comments
+  - 2.5. Reserved Words
+- Chapter 3. Syntax Grammar
+  - 3.1. Module
+  - 3.2. Declarations
+    - 3.2.1. Functions Rules and Signatures
+    - 3.2.2. Types and Records
+  - 3.3. Literals
+  - 3.4. Expressions 
+    - Function calls and Lightweight lambdas
+    - Open
+    - Match
