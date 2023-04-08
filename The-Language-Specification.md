@@ -26,6 +26,7 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
     - 3.2.1. Arguments
       - 3.2.1.1 Strictness, Erasability and Hidability
     - 3.2.1. Functions Rules and Signatures
+      - Public and private
       - Default parameters
       - Absurd Rule 
     - 3.2.2. Types and Records
