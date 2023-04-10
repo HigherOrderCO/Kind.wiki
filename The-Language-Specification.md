@@ -35,37 +35,37 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
       - 3.3.5. Eval and Print
       - 3.3.6. Widget
   - 3.3. Literals
-    - Type Literals
-    - Numeric Literals
+    - 3.3.1 Type Literals
+    - 3.3.2 Numeric Literals
   - 3.4. Expressions 
-    - Function calls
-      - Named arguments
-      - Lambda Injection
-    - Lightweight lambdas
-    - Pi type
-    - Sigma type
-    - Let binding
-    - Type annotation
-    - Binary operations
-    - Substitutions
-    - Field accessor
-    - Syntax sugars
-      - Open expression
-      - Match expression
-      - If expression
-      - Do expression
-        - Return statement
-        - Ask statement
-      - List expression
-      - Pair expression
-      - Sigma expression
+    - 3.3.3 Function calls
+      - 3.3.4 Named arguments
+      - 3.3.5 Lambda Injection
+    - 3.3.6 Lightweight lambdas
+    - 3.3.7 Pi type
+    - 3.3.8 Sigma type
+    - 3.3.9 Let binding
+    - 3.3.10 Type annotation
+    - 3.3.11 Binary operations
+    - 3.3.12 Substitutions
+    - 3.3.13 Field accessor
+    - 3.3.14 Syntax sugars
+      - 3.3.14.1 Open expression
+      - 3.3.14.2 Match expression
+      - 3.3.14.3 If expression
+      - 3.3.14.4 Do expression
+        - 3.3.14.4.1 Return statement
+        - 3.3.14.4.2 Ask statement
+      - 3.3.14.5 List expression
+      - 3.3.14.6 Pair expression
+      - 3.3.14.7 Sigma expression
   - 3.5 Patterns
-    - Constructor pattern
-    - Variable pattern
-    - Absurd pattern
-    - List pattern
-    - Pair pattern
-    - Named patterns
-    - Literal Patterns
-    - Rest patterns
-    - Wildcards 
+    - 3.5.1 Constructor pattern
+    - 3.5.2 Variable pattern
+    - 3.5.3 Absurd pattern
+    - 3.5.4 List pattern
+    - 3.5.5 Pair pattern
+    - 3.5.6 Named patterns
+    - 3.5.7 Literal Patterns
+    - 3.5.8 Rest patterns
+    - 3.5.9 Wildcards 
