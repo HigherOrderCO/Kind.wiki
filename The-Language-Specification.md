@@ -13,12 +13,10 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
   - 1.1. Scope
   - 1.2. Structure
 - Chapter 2. Lexical Grammar
-  - 2.1. Character Set
-  - 2.2. Identifiers
-  - 2.3. Literals
-  - 2.4. Comments
-  - 2.5. Reserved Words
-- Chapter 3. Syntax Grammar
+  - 2.1. Notation Conventions
+  - 2.2. Character Set
+  - 2.3. Grammar
+- Chapter 3. Items syntax and semantics
   - 3.1. Module
     - 3.1.1 Shebang
     - 3.1.2 Use aliases
@@ -26,9 +24,10 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
     - 3.2.1. Arguments
       - 3.2.1.1 Strictness, Erasability and Hidability
     - 3.2.1. Functions Rules and Signatures
+      - Docstrings
       - Public and private
       - Default parameters
-      - Absurd Rule 
+      - Absurd Rule
     - 3.2.2. Types and Records
     - 3.2.3. Attributes
     - 3.2.4. Commands
@@ -37,7 +36,7 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
   - 3.3. Literals
     - 3.3.1 Type Literals
     - 3.3.2 Numeric Literals
-  - 3.4. Expressions 
+  - 3.4. Expressions
     - 3.3.3 Function calls
       - 3.3.4 Named arguments
       - 3.3.5 Lambda Injection
@@ -68,4 +67,159 @@ This document is influenced by the Ferrocene Specification, The Ada Reference Ma
     - 3.5.6 Named patterns
     - 3.5.7 Literal Patterns
     - 3.5.8 Rest patterns
-    - 3.5.9 Wildcards 
+    - 3.5.9 Wildcards
+- Chapter 4. Types
+  - 4.1. Built-in Types
+  - 4.2. Function Types
+  - 4.3. Inductive Types
+  - 4.4. Records
+  - 4.5. Type aliases
+  - 4.6. Error Type
+- Chapter 5. Patterns
+  - 5.1. Refutability
+  - 5.2. Pattern Matching and Match statement
+- Chapter 6. Entities and Resolution
+  - 6.1. Name resolution
+  - 6.2. Crates and Packages
+  - 6.3. Namespaces and Visibility
+- Chapter 8. Compile time constants
+  - 8.1. LOC, FILE, COL, LINE, VERSION
+
+# 2.0. Lexical Grammar
+
+In this chapter, we describe the lexical structure of the Kind language.
+
+## 2.1. Notation Conventions
+
+The notation used in the lexical grammar is the following:
+
+|         Syntax          |          Description         |
+|   :-----------------:   |    :---------------------    |
+| pattern?                | Optional                     |
+| pattern*                | Zero or more repetitions     |
+| pattern+                | One or more repetitions      |
+| pat1 \| pat2            | Choice                       |
+| pat1-pat2               | Pat1 excluding Pat2          |
+| ``terminal``            | Terminal                     |
+| num..num2               | Char range from num to num2  |
+
+In the next section, we will ignore all of the whitespaces but we will handle semicolons and linebreaks explicitly due to how Kind expressions work in practice. All of the rules are expressed in a BNF-like language with rules in the form:
+
+```bnf
+non_terminal -> alt1
+              | alt2
+              | ...
+```
+
+## 2.2 Character Set
+
+The program text of a Kind program is written using the Unicode character set. A whitespace string matches the following rule:
+
+```
+
+hor_tab   -> `0x09` ; Horizontal Tabulation
+ver_tab   -> `0x0B` ; Vertical Tabulation
+new_line  -> `0x0A` ; New line
+form_feed -> `0x0A` ; Form Feed
+car_ret   -> `0x0D` ; Cariage Return
+space     -> `0x20` ; Space
+next_line -> `0x85` ; Next Line
+
+white_space -> ( hor_tab
+               | ver_tab
+               | new_line
+               | form_feed
+               | car_ret
+               | space
+               | next_line
+               )+
+```
+
+An ascii character matches the following rule.
+
+```
+char       -> 0x00..0x7F
+```
+
+## 2.3. Grammar
+
+We have a distiction between lower and upper cased identifiers in the language. Upper cased identifiers are used for globally available functions and constructors and lower cased identifiers for variables.
+
+```
+lower    -> 'a'-'z'
+lower_id -> (lower | '_') id_tail
+
+upper    -> 'A'-'Z'
+upper_id -> upper id_tail
+
+id_tail  -> (lower | upper | '_' | digit)
+```
+
+Numbers and literals
+
+```
+digit       -> '0'..'9'
+hex_digit   -> '0'..'9' | 'A' .. 'F' | 'a' .. 'f'
+bin_digit   -> '0'..'1'
+oct_digit   -> '0'..'7'
+
+number      -> `0` ('x' | 'X') hex_digit+
+             | `0` ('b' | 'B') bin_digit+
+             | `0` ('o' | 'O') oct_digit+
+             | digit+ `u60`?
+
+number_u60  -> number `u60`?
+number_u120 -> number `u120`
+number_nat  -> number `n`
+
+number_f64  -> '-' dec_float
+dec_float   -> decimal+ ('.' decimal+ exp? | exp)
+exp_float   -> ('e' | 'E') ('+' | '-')? digit+
+
+escaped_end  -> `n` | `r` | `t` | `0` | `\` | `'` | `"`
+              | (`x` | 'X') hex_digit hex_digit
+              | (`u` | `U`) hex_digit hex_digit hex_digit hex_digit
+
+escaped_char -> `\` escaped_end
+              | char
+
+string_lit   -> `"` escaped_char* `"`
+char_lit     -> `'` escaped_char `'`
+```
+
+Operators
+
+```
+operator    -> `+` | `-` | `*` | `/` | `%` | `&`
+             | `|` | `^` | `>>` | `<<` | `>` | `<`
+             | `<=` | `>=` | `!` | `!=`
+```
+
+Others
+
+```
+help          -> `?` lower_id
+
+keywords      -> `return` | `ask` | `with`
+
+soft_keywords -> `let` | `do` | `if` | `else` | `match`
+               | `type` | `record` | `constructor` | `as`
+               | `use`
+```
+
+Comments
+
+```
+block_part    -> (char - (`/*` | `*/`))*
+block_comment -> `/*` (block_comment | block_part) `*/`
+
+comment       -> `//` (char - (`\n` | EOF))
+```
+
+Separators
+
+```
+ponctuation   -> `;` | `.` | `,` | `<` | `>` | `@` | `~` | `#`
+delimiter     -> `(` | `)` | `[` | `]` | `{` | `}`
+```
+
