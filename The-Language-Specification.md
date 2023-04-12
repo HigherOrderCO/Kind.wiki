@@ -145,6 +145,8 @@ char       -> 0x00..0x7F
 
 We have a distiction between lower and upper cased identifiers in the language. Upper cased identifiers are used for globally available functions and constructors and lower cased identifiers for variables.
 
+The lexical analysis process should use the "maximum munch", the principle that the longest chain of characters should be consumed to determine a single token.
+
 ```
 lower    -> 'a'-'z'
 lower_id -> (lower | '_') id_tail
@@ -153,9 +155,13 @@ upper    -> 'A'-'Z'
 upper_id -> upper id_tail
 
 id_tail  -> (lower | upper | '_' | digit)
+
+any_id   -> lower_id | upper_id
+
+
 ```
 
-Numbers and literals
+All of the numbers can be suffixed with some specific type because Kind does not have something like a `Num` type class so it's discovered sintatically.
 
 ```
 digit       -> '0'..'9'
@@ -187,7 +193,7 @@ string_lit   -> `"` escaped_char* `"`
 char_lit     -> `'` escaped_char `'`
 ```
 
-Operators
+All of these operators are useful to make binary operations between elements of type `U60`.
 
 ```
 operator    -> `+` | `-` | `*` | `/` | `%` | `&`
@@ -195,7 +201,7 @@ operator    -> `+` | `-` | `*` | `/` | `%` | `&`
              | `<=` | `>=` | `!` | `!=`
 ```
 
-Others
+Keywords and the `help` construction.
 
 ```
 help          -> `?` lower_id
@@ -207,7 +213,7 @@ soft_keywords -> `let` | `do` | `if` | `else` | `match`
                | `use`
 ```
 
-Comments
+Line and block comments.
 
 ```
 block_part    -> (char - (`/*` | `*/`))*
@@ -216,10 +222,38 @@ block_comment -> `/*` (block_comment | block_part) `*/`
 comment       -> `//` (char - (`\n` | EOF))
 ```
 
-Separators
+Separators.
 
 ```
-ponctuation   -> `;` | `.` | `,` | `<` | `>` | `@` | `~` | `#`
+ponctuation   -> `.` | `,` | `<` | `>` | `@` | `~` | `#`
 delimiter     -> `(` | `)` | `[` | `]` | `{` | `}`
+
+semi          -> (';' | '\n')+
+_             -> semi?
 ```
 
+# Chapter 3. Items syntax and semantics
+
+This chapter describes all of the available syntax in the Kind language and it's static and dynamic semantics.
+
+A Kind program is defined as a set of modules that are ways to reuse declarations and to control the namespace.
+
+## Chapter 3.1. Module
+
+A module is a container for zero or more declarations, it has a name that delimites which are the names that can be declared inside that module and how other modules can find that one.
+
+The names inside of a module are limited because it enforces the transparency of dependency when trying to find some module by the name and avoid weird injections.
+
+## 3.1.1 Shebang
+
+The bash-shebang is always stripped from the top of the file if present.
+
+## 3.2.2 Namespace aliases
+
+A set of namespace aliases can be present at the top of a module and they are useful for local synonyms.
+
+### Syntax
+
+```
+alias_decl <- `use` _ qualified_id `as` _ qualified_id
+```
